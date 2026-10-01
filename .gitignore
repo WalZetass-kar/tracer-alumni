@@ -1,0 +1,14 @@
+# Temporary files and scratch
+scratch/
+*.tmp
+*.log
+
+# Session files & temporary backups
+storage/sessions/
+storage/backups/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,5 @@
+Options -Indexes
+Deny from all
+<FilesMatch "\.(pdf|doc|docx|zip)$">
+  Allow from all
+</FilesMatch>

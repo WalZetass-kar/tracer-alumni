@@ -1,0 +1,25 @@
+{
+  "name": "Portal Alumni & Tracer Study",
+  "short_name": "Alumni IPBI",
+  "description": "Sistem Informasi Tracer Study IKU-1 Kemendikbudristek, KTA Digital, dan Karir Alumni",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f2460",
+  "theme_color": "#0f2460",
+  "icons": [
+    {
+      "src": "assets/logo_univ.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/logo_univ.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
