@@ -252,12 +252,12 @@ include 'includes/header.php';
   <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
     <div class="modal-content border-0 shadow-lg" style="border-radius:20px; overflow:hidden;">
       <!-- Header Profile Banner -->
-      <div id="view-modal-header" class="position-relative text-white p-3 p-sm-4" style="background: linear-gradient(135deg, #0f2460 0%, #1e3a8a 60%, #2563eb 100%);">
-        <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3 shadow-none" style="background-color:rgba(255,255,255,0.2); border-radius:50%; z-index:10;" data-bs-dismiss="modal" aria-label="Close"></button>
+      <div id="view-modal-header" class="position-relative p-3 p-sm-4 border-bottom bg-white">
+        <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Close"></button>
         <div id="view-modal-profile-header">
-          <div class="d-flex align-items-center gap-2">
-            <div class="spinner-border spinner-border-sm text-light" role="status"></div>
-            <span>Memuat data alumni...</span>
+          <div class="d-flex align-items-center gap-2 text-muted">
+            <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+            <span class="small">Memuat data alumni...</span>
           </div>
         </div>
       </div>
@@ -287,30 +287,49 @@ include 'includes/header.php';
 </div>
 
 <!-- Reset Password Modal (Bootstrap) -->
+<!-- Reset Password Modal (Modern Layout with Generator) -->
 <div class="modal fade" id="reset-password-modal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content border-0 shadow-lg" style="border-radius:16px; overflow:hidden;">
-      <div class="modal-header border-0 pb-0 justify-content-between">
-        <h5 class="modal-title fw-bold text-admin-primary">Reset Password: <span id="reset-target-name"></span></h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    <div class="modal-content border-0 shadow-lg" style="border-radius:20px;">
+      <div class="modal-header border-bottom py-3 px-4 justify-content-between align-items-center bg-white">
+        <h5 class="modal-title fw-bold text-dark mb-0 d-flex align-items-center gap-2" style="font-size:15px;">
+          <i class="bi bi-key-fill text-primary"></i>
+          <span>Reset Password: <span id="reset-target-name" class="text-primary"></span></span>
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
       </div>
       <form id="reset-password-form">
-        <div class="modal-body">
+        <div class="modal-body p-4">
           <input type="hidden" id="reset-alumni-id" name="id">
+          
           <div class="mb-3">
-            <label class="form-label small fw-semibold text-muted">Password Baru</label>
-            <input type="password" id="reset-new-password" name="new_password" class="form-control" required minlength="6">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label class="form-label small fw-semibold text-muted mb-0">Password Baru</label>
+              <button type="button" onclick="generateRandomResetPassword()" class="btn btn-link btn-sm p-0 text-decoration-none fw-semibold" style="font-size:11.5px;">
+                <i class="bi bi-magic me-1"></i>Buat Password Acak
+              </button>
+            </div>
+            <div class="input-group">
+              <input type="text" id="reset-new-password" name="new_password" class="form-control font-monospace" required minlength="6" placeholder="Masukkan password baru" style="border-radius:10px 0 0 10px;">
+              <button type="button" class="btn btn-outline-secondary" onclick="copyResetPassword()" title="Salin password" style="border-radius:0 10px 10px 0;">
+                <i class="bi bi-clipboard" id="reset-copy-icon"></i>
+              </button>
+            </div>
           </div>
+
           <div class="mb-3">
             <label class="form-label small fw-semibold text-muted">Konfirmasi Password Baru</label>
-            <input type="password" id="reset-confirm-password" class="form-control" required minlength="6">
+            <input type="text" id="reset-confirm-password" class="form-control font-monospace" required minlength="6" placeholder="Ketik ulang password baru" style="border-radius:10px;">
           </div>
-          <div id="reset-password-error" class="text-danger small d-none"></div>
-          <div id="reset-password-success" class="text-success small d-none"></div>
+
+          <div id="reset-password-error" class="alert alert-danger py-2 px-3 small d-none mb-0" style="border-radius:10px;"></div>
+          <div id="reset-password-success" class="alert alert-success py-2 px-3 small d-none mb-0" style="border-radius:10px;"></div>
         </div>
-        <div class="modal-footer border-0">
-          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
-          <button type="submit" class="btn btn-primary" id="reset-password-btn">Reset Password</button>
+        <div class="modal-footer border-top bg-light py-2.5 px-4 d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-outline-secondary btn-sm px-3" data-bs-dismiss="modal" style="border-radius:10px;">Batal</button>
+          <button type="submit" class="btn btn-primary btn-sm px-3 shadow-sm" id="reset-password-btn" style="border-radius:10px; background:#0f2460; border-color:#0f2460;">
+            <i class="bi bi-check2-circle me-1"></i>Simpan Password
+          </button>
         </div>
       </form>
     </div>
@@ -374,6 +393,39 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
+function generateRandomResetPassword() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%';
+  let pass = '';
+  for (let i = 0; i < 10; i++) {
+    pass += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  document.getElementById('reset-new-password').value = pass;
+  document.getElementById('reset-confirm-password').value = pass;
+  if (typeof showAppToast === 'function') {
+    showAppToast('Password acak berhasil dibuat!', 'info');
+  }
+}
+
+function copyResetPassword() {
+  const val = document.getElementById('reset-new-password').value;
+  if (!val) {
+    if (typeof showAppToast === 'function') {
+      showAppToast('Silakan isi atau buat password terlebih dahulu.', 'warning');
+    }
+    return;
+  }
+  navigator.clipboard.writeText(val).then(() => {
+    const icon = document.getElementById('reset-copy-icon');
+    if (icon) {
+      icon.className = 'bi bi-check2 text-success';
+      setTimeout(() => icon.className = 'bi bi-clipboard', 2000);
+    }
+    if (typeof showAppToast === 'function') {
+      showAppToast('Password berhasil disalin ke clipboard!', 'success');
+    }
+  });
+}
+
 function openResetPasswordModal(id, name) {
   document.getElementById('reset-alumni-id').value = id;
   document.getElementById('reset-target-name').textContent = name;
@@ -416,19 +468,19 @@ function viewAlumni(id) {
 
       const alum = data.data;
       currentViewAlumniName = alum.name || '';
-      const avatar = alum.avatar ? (alum.avatar.startsWith('http') ? alum.avatar : '../' + alum.avatar) : 'https://images.pexels.com/photos/5675489/pexels-photo-5675489.jpeg?auto=compress&cs=tinysrgb&w=150';
+      const avatar = (alum.avatar && !alum.avatar.includes('pexels.com')) ? (alum.avatar.startsWith('http') ? alum.avatar : '../' + alum.avatar) : '../assets/default_avatar.svg';
 
       // Status pill styling
       const status = (alum.status_alumni || 'Belum Mengisi').toLowerCase();
-      let statusBadge = '<span class="badge bg-white bg-opacity-25 text-white px-3 py-1.5 rounded-pill"><i class="bi bi-question-circle me-1"></i> Belum Mengisi</span>';
+      let statusBadge = '<span class="badge bg-secondary-subtle text-secondary border px-2.5 py-1 rounded-pill"><i class="bi bi-question-circle me-1"></i> Belum Mengisi</span>';
       if (status.includes('kerja') || status === 'bekerja') {
-        statusBadge = '<span class="badge bg-success bg-opacity-95 px-3 py-1.5 rounded-pill shadow-sm"><i class="bi bi-briefcase-fill me-1"></i> Bekerja</span>';
+        statusBadge = '<span class="badge bg-success-subtle text-success border border-success-subtle px-2.5 py-1 rounded-pill"><i class="bi bi-briefcase-fill me-1"></i> Bekerja</span>';
       } else if (status.includes('kuliah')) {
-        statusBadge = '<span class="badge bg-info text-dark px-3 py-1.5 rounded-pill shadow-sm"><i class="bi bi-mortarboard-fill me-1"></i> Kuliah</span>';
+        statusBadge = '<span class="badge bg-info-subtle text-info-emphasis border border-info-subtle px-2.5 py-1 rounded-pill"><i class="bi bi-mortarboard-fill me-1"></i> Kuliah</span>';
       } else if (status.includes('wirausaha')) {
-        statusBadge = '<span class="badge px-3 py-1.5 rounded-pill shadow-sm text-white" style="background:#7c3aed;"><i class="bi bi-shop me-1"></i> Wirausaha</span>';
+        statusBadge = '<span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2.5 py-1 rounded-pill"><i class="bi bi-shop me-1"></i> Wirausaha</span>';
       } else if (status.includes('mencari') || status.includes('belum')) {
-        statusBadge = '<span class="badge bg-warning text-dark px-3 py-1.5 rounded-pill shadow-sm"><i class="bi bi-clock-history me-1"></i> Mencari Kerja</span>';
+        statusBadge = '<span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-2.5 py-1 rounded-pill"><i class="bi bi-clock-history me-1"></i> Mencari Kerja</span>';
       }
 
       // Format clean dates
@@ -436,22 +488,22 @@ function viewAlumni(id) {
       const birthDate = alum.tanggal_lahir ? new Date(alum.tanggal_lahir).toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' }) : '';
       const birthInfo = (alum.tempat_lahir ? alum.tempat_lahir : '') + (alum.tempat_lahir && birthDate ? ', ' : '') + (birthDate || (alum.tempat_lahir ? '' : '-'));
 
-      // Header Banner Content
+      // Header Profile Content (Clean Institutional Design)
       headerEl.innerHTML = `
         <div class="d-flex flex-column flex-sm-row align-items-center align-items-sm-start gap-3 pe-0 pe-sm-4">
           <div class="position-relative flex-shrink-0">
-            <img src="${avatar}" alt="Avatar" class="rounded-circle object-fit-cover shadow" style="width:84px;height:84px;border:3px solid rgba(255,255,255,0.9);background:#fff;" onerror="this.src='https://images.pexels.com/photos/5675489/pexels-photo-5675489.jpeg?auto=compress&cs=tinysrgb&w=150'">
+            <img src="${avatar}" alt="Avatar" class="rounded-circle object-fit-cover shadow-sm" style="width:72px;height:72px;border:2px solid #e2e8f0;background:#fff;" onerror="this.src='../assets/default_avatar.svg'">
           </div>
           <div class="text-center text-sm-start flex-grow-1 min-w-0">
             <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-sm-start gap-2 mb-1">
-              <h5 class="fw-bold mb-0 text-white text-break">${alum.name}</h5>
+              <h5 class="fw-bold mb-0 text-dark text-break" style="color:#0f2460;">${alum.name}</h5>
               ${statusBadge}
             </div>
-            <p class="mb-2 text-white-50 small text-break"><i class="bi bi-envelope me-1"></i>${alum.email}</p>
-            <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-sm-start gap-1.5 gap-sm-2 text-white" style="font-size:12px;">
-              <span class="badge bg-white bg-opacity-20 text-white rounded-pill px-2.5 py-1 fw-normal"><i class="bi bi-mortarboard me-1"></i>${alum.program || 'Alumni'}</span>
-              <span class="badge bg-white bg-opacity-20 text-white rounded-pill px-2.5 py-1 fw-normal"><i class="bi bi-calendar3 me-1"></i>Angkatan ${alum.angkatan || '-'}</span>
-              <span class="badge bg-white bg-opacity-20 text-white rounded-pill px-2.5 py-1 fw-normal"><i class="bi bi-award me-1"></i>Lulus ${alum.tahun_lulus || '-'}</span>
+            <p class="mb-2 text-muted small text-break"><i class="bi bi-envelope me-1"></i>${alum.email}</p>
+            <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-sm-start gap-1.5 gap-sm-2" style="font-size:12px;">
+              <span class="badge bg-light text-dark border rounded-pill px-2.5 py-1 fw-normal"><i class="bi bi-mortarboard me-1 text-primary"></i>${alum.program || 'Alumni'}</span>
+              <span class="badge bg-light text-dark border rounded-pill px-2.5 py-1 fw-normal"><i class="bi bi-calendar3 me-1 text-secondary"></i>Angkatan ${alum.angkatan || '-'}</span>
+              <span class="badge bg-light text-dark border rounded-pill px-2.5 py-1 fw-normal"><i class="bi bi-award me-1 text-success"></i>Lulus ${alum.tahun_lulus || '-'}</span>
             </div>
           </div>
         </div>
@@ -778,7 +830,15 @@ function viewAlumni(id) {
 }
 
 function deleteAlumni(id, name) {
-  if (confirm(`Apakah Anda yakin ingin menghapus alumni "${name}"? Data ini tidak dapat dikembalikan.`)) {
+  appConfirm({
+    title: 'Hapus Data Alumni',
+    message: `Apakah Anda yakin ingin menghapus data alumni "${name}"? Seluruh riwayat dan data terkait akan dihapus secara permanen.`,
+    icon: 'bi-trash3-fill',
+    type: 'danger',
+    confirmText: 'Ya, Hapus Data',
+    confirmBtnClass: 'btn-danger'
+  }).then(confirmed => {
+    if (!confirmed) return;
     const form = document.createElement('form');
     form.method = 'POST';
     form.action = 'alumni.php';
@@ -803,7 +863,7 @@ function deleteAlumni(id, name) {
     
     document.body.appendChild(form);
     form.submit();
-  }
+  });
 }
 
 function exportExcel() {

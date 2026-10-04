@@ -138,7 +138,7 @@ class QuestionnaireModel {
     }
 
     public function getAllTracerKuesionerResponses(): array {
-        $sql = "SELECT r.*, u.name, u.email, u.nim, u.program, u.angkatan
+        $sql = "SELECT r.*, u.name, u.email, u.username AS nim, u.program, u.angkatan
                 FROM `tracer_kuesioner_responses` r
                 JOIN `users` u ON r.user_id = u.id
                 ORDER BY r.updated_at DESC";

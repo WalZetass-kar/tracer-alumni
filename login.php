@@ -1,6 +1,6 @@
 <?php
 /**
- * Alumni Portal - Unified Login Page (Alumni & Admin)
+ * Alumni Portal - Login Akun Alumni
  * Redesigned with Antislop Craftsmanship: Grounded Institutional Experience.
  */
 require_once __DIR__ . '/config/session.php';
@@ -424,13 +424,47 @@ $campusLogo    = getSetting('campus_logo',        'assets/logo_univ.png');
         grid-template-columns: 1fr;
       }
       .brand-side {
-        padding: 32px 24px;
+        padding: 30px 22px;
       }
       .brand-summary {
-        margin-bottom: 18px;
+        margin-bottom: 16px;
       }
       .form-side {
-        padding: 32px 24px;
+        padding: 30px 22px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      body {
+        padding: 18px 10px;
+      }
+      .brand-side {
+        padding: 22px 16px 20px;
+      }
+      .brand-summary {
+        font-size: 13px;
+        margin-bottom: 12px;
+      }
+      .service-highlight-list {
+        display: none;
+      }
+      .brand-footer-note {
+        margin-top: 14px;
+        padding-top: 14px;
+      }
+      .form-side {
+        padding: 22px 16px 24px;
+      }
+      .form-heading {
+        font-size: 19px;
+      }
+      .input-box .form-control {
+        font-size: 16px !important;
+        height: 46px;
+      }
+      .btn-auth-primary,
+      .btn-auth-secondary {
+        min-height: 44px;
       }
     }
   </style>
@@ -582,6 +616,14 @@ $campusLogo    = getSetting('campus_logo',        'assets/logo_univ.png');
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function(registrations) {
+        for (var reg of registrations) {
+          reg.unregister();
+        }
+      }).catch(function(err) {});
+    }
+
     const eyeToggleBtn = document.getElementById('eye-toggle-btn');
     const eyeIcon = document.getElementById('eye-icon');
     const passwordInput = document.getElementById('password');

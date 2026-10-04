@@ -1,8 +1,8 @@
 <?php
 /**
- * Konfigurasi Database Lokal (XAMPP)
+ * Konfigurasi Database — Hosting Domainesia
  */
 define('DB_HOST', 'localhost');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_NAME', 'alumni_db');
+define('DB_USER', 'komput27_admalumni');
+define('DB_PASS', 'PekanB4ru.18');
+define('DB_NAME', 'komput27_tracer-alumni');

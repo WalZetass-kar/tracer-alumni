@@ -59,6 +59,21 @@ $provinces = [
     line-height: 1;
     flex-shrink: 0;
   }
+  .table-responsive input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    vertical-align: middle;
+  }
+  @media (max-width: 576px) {
+    .kuesioner-progress-card {
+      min-width: 100px;
+      padding: 8px 12px !important;
+    }
+    .kuesioner-progress-card .fs-4 {
+      font-size: 1.25rem !important;
+    }
+  }
 </style>
 
 <!-- ══ Kuesioner Tracer Study Alumni ══ -->
@@ -418,6 +433,10 @@ $provinces = [
       $savedKomp = $tkAnswers['kompetensi'] ?? [];
       ?>
 
+      <div class="d-block d-md-none text-muted mb-2" style="font-size:11px;">
+        <i class="bi bi-arrows-expand-vertical me-1 text-primary" style="display:inline-block; transform:rotate(90deg);"></i>
+        <span>Geser ke samping untuk melihat seluruh skala 1 s/d 5</span>
+      </div>
       <div class="table-responsive">
         <table class="table table-bordered align-middle text-center small mb-0" style="min-width: 600px;">
           <thead class="table-light">
@@ -477,6 +496,10 @@ $provinces = [
       $savedMetode = $tkAnswers['metode_pembelajaran'] ?? [];
       ?>
 
+      <div class="d-block d-md-none text-muted mb-2" style="font-size:11px;">
+        <i class="bi bi-arrows-expand-vertical me-1 text-primary" style="display:inline-block; transform:rotate(90deg);"></i>
+        <span>Geser ke samping untuk melihat seluruh skala metode</span>
+      </div>
       <div class="table-responsive">
         <table class="table table-bordered align-middle text-center small mb-0" style="min-width: 620px;">
           <thead class="table-light">

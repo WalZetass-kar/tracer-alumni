@@ -3,8 +3,9 @@
  * Alumni Portal - Profil Alumni & Rekam Jejak Karir
  */
 
-$avatarUrl = !empty($currentUser['avatar']) ? htmlspecialchars($currentUser['avatar']) : 'https://images.pexels.com/photos/5675489/pexels-photo-5675489.jpeg?auto=compress&cs=tinysrgb&w=400';
-if (!str_starts_with($avatarUrl, 'http') && !str_starts_with($avatarUrl, '/')) {
+$rawAvatar = $currentUser['avatar'] ?? '';
+$avatarUrl = (!empty($rawAvatar) && !str_contains($rawAvatar, 'pexels.com')) ? htmlspecialchars($rawAvatar) : 'assets/default_avatar.svg';
+if (!str_starts_with($avatarUrl, 'http') && !str_starts_with($avatarUrl, '/') && !str_starts_with($avatarUrl, 'assets/')) {
     $avatarUrl = htmlspecialchars($currentUser['avatar']);
 }
 
@@ -98,7 +99,7 @@ if ($studiLanjutVal === 'ya') {
       </h4>
       <p class="text-muted small mb-0">Kelola data alumni, riwayat karir, status studi lanjut, dan unduh dokumen data alumni resmi.</p>
     </div>
-    <div class="d-flex align-items-center gap-2 flex-wrap">
+    <div class="d-flex align-items-center gap-2 flex-wrap profile-header-actions">
       <button type="button" class="btn btn-outline-primary btn-sm px-3 d-flex align-items-center gap-1.5" onclick="openDokumenPrintModal()">
         <i class="bi bi-printer-fill"></i> <span>Cetak Dokumen</span>
       </button>
@@ -109,7 +110,7 @@ if ($studiLanjutVal === 'ya') {
   </div>
 
   <!-- Navigation Pills (Tabs) -->
-  <div class="d-flex align-items-center gap-2 mb-4 overflow-x-auto pb-1 no-scrollbar" style="white-space: nowrap;">
+  <div class="d-flex align-items-center gap-2 mb-4 overflow-x-auto pb-1 no-scrollbar flex-nowrap" style="white-space: nowrap;">
     <a href="#sec-data-alumni" class="btn btn-sm btn-outline-primary rounded-pill px-3.5 py-1.5 fw-semibold active" onclick="activateProfilTab(this)">
       <i class="bi bi-person-lines-fill me-1"></i>Informasi Alumni
     </a>
@@ -647,7 +648,7 @@ if ($studiLanjutVal === 'ya') {
           <div class="spinner-border spinner-border-sm text-primary d-none" id="save-unified-spinner" role="status"></div>
           <span id="save-unified-msg" class="small fw-semibold text-muted">Pastikan data Anda telah diisi dengan benar sebelum menyimpan.</span>
         </div>
-        <div class="d-flex align-items-center gap-2 flex-wrap ms-auto">
+        <div class="d-flex align-items-center gap-2 flex-wrap ms-auto profile-bottom-actions">
           <button type="button" class="btn btn-outline-primary px-3" onclick="openDokumenPrintModal()">
             <i class="bi bi-printer-fill me-1"></i> Cetak Dokumen Alumni
           </button>
@@ -657,6 +658,20 @@ if ($studiLanjutVal === 'ya') {
         </div>
       </div>
     </div>
+    <style>
+      @media (max-width: 576px) {
+        .profile-header-actions,
+        .profile-bottom-actions {
+          width: 100% !important;
+          margin-left: 0 !important;
+        }
+        .profile-header-actions .btn,
+        .profile-bottom-actions .btn {
+          width: 100% !important;
+          justify-content: center;
+        }
+      }
+    </style>
   </form>
 
   <!-- ============================================================== -->
@@ -724,12 +739,12 @@ if ($studiLanjutVal === 'ya') {
 <!-- ============================================================== -->
 <div class="modal fade" id="modal-cetak-dokumen" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-xl">
-    <div class="modal-content border-0 shadow-lg" style="border-radius:18px; overflow:hidden;">
-      <div class="modal-header bg-light border-0 py-3 px-4">
+    <div class="modal-content border-0 shadow-lg" style="border-radius:20px; overflow:hidden;">
+      <div class="modal-header border-bottom py-3 px-4 justify-content-between align-items-center bg-white">
         <h5 class="modal-title fw-bold text-admin-primary d-flex align-items-center gap-2">
           <i class="bi bi-printer-fill text-primary"></i> Cetak Dokumen Data Alumni
         </h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
       </div>
       
       <div class="modal-body p-3 p-md-4 text-center bg-light">
@@ -873,12 +888,12 @@ if ($studiLanjutVal === 'ya') {
         </div>
       </div>
 
-      <div class="modal-footer bg-light border-0 py-3 px-4 d-flex justify-content-between flex-wrap gap-2">
-        <button type="button" class="btn btn-outline-secondary btn-sm px-3" data-bs-dismiss="modal">
+      <div class="modal-footer bg-light border-top py-2.5 px-4 d-flex justify-content-between flex-wrap gap-2">
+        <button type="button" class="btn btn-outline-secondary btn-sm px-3" data-bs-dismiss="modal" style="border-radius:10px;">
           Tutup
         </button>
         <div class="d-flex gap-2">
-          <button type="button" class="btn btn-primary btn-sm px-4 d-flex align-items-center gap-1.5 shadow-sm" onclick="executeDokumenPrint()">
+          <button type="button" class="btn btn-primary btn-sm px-4 d-flex align-items-center gap-1.5 shadow-sm" onclick="executeDokumenPrint()" style="border-radius:10px; background:#0f2460; border-color:#0f2460;">
             <i class="bi bi-printer-fill"></i> <span>Cetak Sekarang (Print / PDF)</span>
           </button>
         </div>

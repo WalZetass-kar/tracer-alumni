@@ -33,25 +33,43 @@ class Database {
                 if (defined('DB_PASS')) self::$pass = DB_PASS;
                 if (defined('DB_NAME')) self::$dbname = DB_NAME;
 
-                // 1. Connect to MySQL server without database first
-                $pdo_init = new PDO("mysql:host=" . self::$host, self::$user, self::$pass);
-                $pdo_init->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-                
-                // Create database if not exists
-                $pdo_init->exec("CREATE DATABASE IF NOT EXISTS `" . self::$dbname . "` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
-                $pdo_init = null; // Close connection
+                // 1. Connect directly to the database using configured credentials
+                try {
+                    self::$conn = new PDO("mysql:host=" . self::$host . ";dbname=" . self::$dbname . ";charset=utf8mb4", self::$user, self::$pass);
+                } catch (\PDOException $connEx) {
+                    // Check if running on local Windows development machine (XAMPP) where hosting credentials don't exist locally
+                    $isWindowsLocal = (PHP_OS_FAMILY === 'Windows' || DIRECTORY_SEPARATOR === '\\' || strpos(__DIR__, 'xampp') !== false);
+                    if ($isWindowsLocal && (self::$user !== 'root' || self::$pass !== '')) {
+                        // Fallback to local default XAMPP root credentials
+                        self::$host = 'localhost';
+                        self::$user = 'root';
+                        self::$pass = '';
+                        self::$dbname = 'alumni_db';
 
-                // 2. Connect to the actual database
-                self::$conn = new PDO("mysql:host=" . self::$host . ";dbname=" . self::$dbname . ";charset=utf8mb4", self::$user, self::$pass);
+                        // Ensure database exists on local development machine
+                        try {
+                            $localInit = new PDO("mysql:host=" . self::$host, self::$user, self::$pass);
+                            $localInit->exec("CREATE DATABASE IF NOT EXISTS `" . self::$dbname . "` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+                            $localInit = null;
+                        } catch (\Throwable $t) {}
+
+                        self::$conn = new PDO("mysql:host=" . self::$host . ";dbname=" . self::$dbname . ";charset=utf8mb4", self::$user, self::$pass);
+                    } else {
+                        // On production hosting (Linux/cPanel), throw the actual connection error
+                        throw $connEx;
+                    }
+                }
                 self::$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
                 self::$conn->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
                 
                 // Set MySQL session timezone to Asia/Jakarta (+07:00)
                 self::$conn->exec("SET time_zone = '+07:00'");
 
-                // 3. Auto-provision tables and seed data if tables do not exist
+                // 2. Auto-provision tables and seed data if tables do not exist
                 self::provisionDatabase();
+                self::ensureAdminTable();
                 self::ensureQuestionnaireTable();
+                self::ensureTracerKuesionerTable();
                 self::ensureDynamicQuestionnaireTables();
                 self::ensureForumTables();
                 self::ensureNotificationTable();
@@ -60,17 +78,16 @@ class Database {
                 self::ensureTracerStudyColumns();
                 self::ensureSettingsTable();
 
-
             } catch (PDOException $e) {
                 // Log detailed error and show generic message to user
                 error_log("Database connection error: " . $e->getMessage());
-                self::failConnection();
+                self::failConnection($e->getMessage());
             }
         }
         return self::$conn;
     }
 
-    private static function failConnection(): void {
+    private static function failConnection(string $debugMsg = ''): void {
         if (self::isApiRequest()) {
             if (!headers_sent()) {
                 http_response_code(500);
@@ -78,12 +95,26 @@ class Database {
             }
             echo json_encode([
                 'success' => false,
-                'message' => 'Koneksi database bermasalah. Periksa konfigurasi database hosting.'
+                'message' => 'Koneksi database bermasalah. Periksa konfigurasi database hosting.',
+                'error'   => $debugMsg
             ]);
             exit;
         }
 
-        die("Koneksi database bermasalah. Silakan hubungi pengelola sistem.");
+        http_response_code(500);
+        $escapedMsg = htmlspecialchars($debugMsg, ENT_QUOTES, 'UTF-8');
+        echo "<!DOCTYPE html><html lang='id'><head><meta charset='utf-8'><title>Koneksi Database Bermasalah</title>";
+        echo "<style>body{font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#1e293b;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;padding:16px;}";
+        echo ".box{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:32px;max-width:520px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,0.06);}";
+        echo "h2{color:#0f2460;font-size:18px;margin:0 0 10px;}p{font-size:13.5px;color:#64748b;line-height:1.5;margin:0 0 16px;}";
+        echo ".err{font-family:monospace;font-size:11.5px;background:#fef2f2;color:#991b1b;border:1px solid #fee2e2;padding:10px 12px;border-radius:6px;word-break:break-all;margin-top:12px;text-align:left;}";
+        echo "</style></head><body><div class='box'>";
+        echo "<svg width='44' height='44' viewBox='0 0 24 24' fill='none' stroke='#dc2626' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' style='margin-bottom:12px;'><path d='M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z'></path><line x1='12' y1='9' x2='12' y2='13'></line><line x1='12' y1='17' x2='12.01' y2='17'></line></svg>";
+        echo "<h2>Koneksi Database Bermasalah</h2>";
+        echo "<p>Sistem tidak dapat terhubung ke database server MySQL. Pastikan database <code>komput27_tracer-alumni</code>, user <code>komput27_admalumni</code>, dan password pada cPanel sudah terhubung dengan hak akses penuh (All Privileges).</p>";
+        echo "<div class='err'><strong>Detail Kesalahan:</strong><br>{$escapedMsg}</div>";
+        echo "</div></body></html>";
+        exit;
     }
 
     private static function isApiRequest(): bool {
@@ -230,51 +261,59 @@ class Database {
             $db->exec("ALTER TABLE `users` ADD COLUMN `notif_system_sound` TINYINT(1) NOT NULL DEFAULT 1 AFTER `notif_email_forum`");
         }
 
-        // Seed admin user if it does not exist
-        $stmtAdmin = $db->prepare("SELECT COUNT(*) FROM `users` WHERE `username` = 'admin'");
-        $stmtAdmin->execute();
-        if ($stmtAdmin->fetchColumn() == 0) {
-            $adminPassword = password_hash('admin123', PASSWORD_DEFAULT);
-            // Use prepared statement to avoid issues with $ in bcrypt hash
-            $stmtInsertAdmin = $db->prepare("INSERT INTO `users` (`username`, `password`, `name`, `email`, `role`, `status_alumni`) VALUES ('admin', :password, 'Administrator', 'admin@alumni.lp3i.ac.id', 'admin', 'Bekerja')");
-            $stmtInsertAdmin->execute(['password' => $adminPassword]);
+        // Clean up any legacy admin rows from users table (Admin is stored exclusively in tbl_admin)
+        try {
+            $db->exec("DELETE FROM `users` WHERE `role` = 'admin'");
+        } catch (\Throwable $e) {}
+
+        // No dummy data seeded - Real application data will be added via Portal/Admin
+    }
+
+    private static function ensureAdminTable(): void {
+        $db = self::$conn;
+        $db->exec("CREATE TABLE IF NOT EXISTS `tbl_admin` (
+            `id` INT AUTO_INCREMENT PRIMARY KEY,
+            `username` VARCHAR(50) NOT NULL UNIQUE,
+            `password` VARCHAR(255) NOT NULL,
+            `name` VARCHAR(100) NOT NULL DEFAULT 'Administrator',
+            `email` VARCHAR(100) DEFAULT 'admin@alumni.lp3i.ac.id',
+            `login_attempts` INT DEFAULT 0,
+            `locked_until` TIMESTAMP NULL DEFAULT NULL,
+            `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+        // Ensure missing columns exist in existing tbl_admin table
+        try {
+            $cols = $db->query("SHOW COLUMNS FROM `tbl_admin`")->fetchAll(PDO::FETCH_COLUMN);
+            if (!in_array('name', $cols)) {
+                $db->exec("ALTER TABLE `tbl_admin` ADD COLUMN `name` VARCHAR(100) NOT NULL DEFAULT 'Administrator' AFTER `password`");
+            }
+            if (!in_array('email', $cols)) {
+                $db->exec("ALTER TABLE `tbl_admin` ADD COLUMN `email` VARCHAR(100) DEFAULT 'admin@alumni.lp3i.ac.id' AFTER `name`");
+            }
+            if (!in_array('login_attempts', $cols)) {
+                $db->exec("ALTER TABLE `tbl_admin` ADD COLUMN `login_attempts` INT DEFAULT 0 AFTER `email`");
+            }
+            if (!in_array('locked_until', $cols)) {
+                $db->exec("ALTER TABLE `tbl_admin` ADD COLUMN `locked_until` TIMESTAMP NULL DEFAULT NULL AFTER `login_attempts`");
+            }
+            if (!in_array('created_at', $cols)) {
+                $db->exec("ALTER TABLE `tbl_admin` ADD COLUMN `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP AFTER `locked_until`");
+            }
+        } catch (\Throwable $e) {
+            error_log("ensureAdminTable columns: " . $e->getMessage());
         }
 
-        // Check if user table is empty, seed it
-        $stmt = $db->query("SELECT COUNT(*) FROM `users`");
-        if ($stmt->fetchColumn() == 0) {
-            $defaultPassword = password_hash('123456', PASSWORD_DEFAULT);
-            // Use prepared statement to avoid issues with $ in bcrypt hash
-            $stmtInsertUser = $db->prepare("INSERT INTO `users` (`username`, `password`, `name`, `email`, `phone`, `address`, `program`, `angkatan`, `tahun_lulus`, `status_alumni`, `avatar`, `tanggal_lahir`, `linkedin`, `website`, `role`) VALUES ('fikri', :password, 'M Fikri', 'fikri@alumni.lp3i.ac.id', '0812-3456-7890', 'Jl. Merdeka No. 10, Bandung, Jawa Barat', 'Teknik Informatika', 2020, 2023, 'Bekerja', 'https://images.pexels.com/photos/5675489/pexels-photo-5675489.jpeg?auto=compress&cs=tinysrgb&w=400', '2001-05-15', 'https://linkedin.com/in/mfikri', 'https://mfikri.dev', 'alumni')");
-            $stmtInsertUser->execute(['password' => $defaultPassword]);
-        }
-
-        // Check if news table is empty, seed it
-        $stmt = $db->query("SELECT COUNT(*) FROM `news`");
-        if ($stmt->fetchColumn() == 0) {
-            $db->exec("INSERT INTO `news` (`title`, `description`, `content`, `image`) VALUES 
-            ('Peresmian Gedung Baru Fakultas Teknik', 'Gedung baru fakultas teknik resmi dibuka untuk kegiatan akademik.', 'Gedung baru ini dilengkapi dengan laboratorium komputer mutakhir, ruang kelas interaktif, dan perpustakaan digital untuk mendukung kenyamanan mahasiswa. Fasilitas ini diharapkan dapat meningkatkan kualitas pembelajaran di kampus.', 'https://images.pexels.com/photos/256490/pexels-photo-256490.jpeg?auto=compress&cs=tinysrgb&w=800'),
-            ('Wisuda Periode Juli 2026', 'Sebanyak 850 mahasiswa diwisuda pada periode Juli 2026.', 'Acara wisuda diselenggarakan dengan khidmat di Grand Ballroom LP3I, dihadiri oleh jajaran direksi, staf pengajar, serta orang tua wisudawan. Para wisudawan dibekali dengan ilmu dan keterampilan untuk menghadapi dunia kerja.', 'https://images.pexels.com/photos/267885/pexels-photo-267885.jpeg?auto=compress&cs=tinysrgb&w=800'),
-            ('Job Fair Alumni 2026', 'Job fair tahunan akan diselenggarakan pada bulan Agustus mendatang.', 'Lebih dari 50 perusahaan multinasional dan BUMN dikonfirmasi hadir untuk membuka lowongan karir bagi alumni dan mahasiswa tingkat akhir. Acara ini menjadi kesempatan emas untuk networking dan mendapatkan pekerjaan impian.', 'https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=800')");
-        }
-
-        // Check if jobs table is empty, seed it
-        $stmt = $db->query("SELECT COUNT(*) FROM `jobs`");
-        if ($stmt->fetchColumn() == 0) {
-            $db->exec("INSERT INTO `jobs` (`title`, `company`, `location`, `salary`, `type`, `description`) VALUES 
-            ('Software Engineer', 'PT Telkom Indonesia', 'Jakarta', '8-12 juta', 'Full Time', 'Tanggung Jawab:\n- Mengembangkan aplikasi backend dan frontend menggunakan teknologi web modern.\n- Berkolaborasi dengan tim lintas fungsi untuk mendefinisikan fitur baru.\n- Menulis kode yang bersih, terdokumentasi, dan efisien.\n\nPersyaratan:\n- Lulusan D3/S1 Teknik Informatika atau Sistem Informasi.\n- Menguasai JavaScript, PHP/NodeJS, dan SQL.\n- Memiliki portofolio proyek web yang aktif.'),
-            ('Data Analyst', 'Bank Mandiri', 'Surabaya', '7-10 juta', 'Full Time', 'Tanggung Jawab:\n- Menganalisis tren data dan membuat laporan visualisasi untuk mendukung keputusan bisnis.\n- Mengelola database internal dan memastikan kualitas data.\n- Bekerja sama dengan tim manajemen risiko.\n\nPersyaratan:\n- Lulusan Sistem Informasi, Statistika, atau Matematika.\n- Menguasai Python/R, SQL, dan alat visualisasi data seperti Tableau/PowerBI.\n- Keterampilan komunikasi yang sangat baik.'),
-            ('UI/UX Designer', 'Gojek', 'Bandung', '6-9 juta', 'Full Time', 'Tanggung Jawab:\n- Mendesain wireframe, mockup, dan prototype interaktif untuk aplikasi mobile dan web.\n- Melakukan riset pengguna dan usability testing.\n- Memastikan konsistensi brand di seluruh antarmuka produk.\n\nPersyaratan:\n- Lulusan D3/S1 bidang terkait (DKV, Informatika).\n- Mahir menggunakan Figma, Adobe XD, atau Sketch.\n- Memiliki portofolio desain UI/UX yang kuat.')");
-        }
-
-        // Check if tracer_study table is empty, seed it
-        $stmt = $db->query("SELECT COUNT(*) FROM `tracer_study`");
-        if ($stmt->fetchColumn() == 0) {
-            // Find the user ID of fikri to seed correctly
-            $fikriIdStmt = $db->query("SELECT id FROM users WHERE username = 'fikri'");
-            $fikriId = $fikriIdStmt->fetchColumn() ?: 1;
-            $db->exec("INSERT INTO `tracer_study` (`user_id`, `status`, `perusahaan`, `posisi`, `gaji`, `mulai_kerja`) VALUES 
-            ($fikriId, 'bekerja', 'PT Telkom Indonesia', 'Frontend Developer', 'Rp 5.000.000 - 10.000.000', '2023-09-01')");
+        // Seed default admin account if table is empty
+        try {
+            $stmt = $db->query("SELECT COUNT(*) FROM `tbl_admin`");
+            if ($stmt->fetchColumn() == 0) {
+                $defaultHash = password_hash('admin123', PASSWORD_DEFAULT);
+                $stmtInsert = $db->prepare("INSERT INTO `tbl_admin` (`username`, `password`, `name`, `email`) VALUES ('admin', :p, 'Administrator LP3I', 'admin@alumni.lp3i.ac.id')");
+                $stmtInsert->execute(['p' => $defaultHash]);
+            }
+        } catch (\Throwable $e) {
+            error_log("ensureAdminTable: " . $e->getMessage());
         }
     }
 
@@ -290,6 +329,20 @@ class Database {
             `saran` TEXT DEFAULT NULL,
             `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
             CONSTRAINT `fk_questionnaire_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+    }
+
+    private static function ensureTracerKuesionerTable(): void {
+        $db = self::$conn;
+        $db->exec("CREATE TABLE IF NOT EXISTS `tracer_kuesioner_responses` (
+            `id` INT AUTO_INCREMENT PRIMARY KEY,
+            `user_id` INT NOT NULL UNIQUE,
+            `identitas` LONGTEXT DEFAULT NULL,
+            `answers` LONGTEXT DEFAULT NULL,
+            `completion_percent` INT DEFAULT 0,
+            `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+            CONSTRAINT `fk_tkr_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
     }
 
@@ -390,14 +443,7 @@ class Database {
             CONSTRAINT `fk_notif_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
 
-        // Seed notifications for user 1 if empty
-        $stmt = $db->query("SELECT COUNT(*) FROM `notifications`");
-        if ($stmt->fetchColumn() == 0) {
-            $db->exec("INSERT INTO `notifications` (`user_id`, `title`, `message`, `type`, `created_at`) VALUES 
-            (1, 'Wisuda Periode Juli', '850 mahasiswa siap diwisuda minggu depan', 'news', DATE_SUB(NOW(), INTERVAL 2 HOUR)),
-            (1, 'Job Fair Alumni 2026', 'Pendaftaran dibuka untuk acara job fair bulan Agustus', 'job', DATE_SUB(NOW(), INTERVAL 5 HOUR)),
-            (1, 'Update Profil Berhasil', 'Perubahan data profil Anda telah disimpan', 'system', DATE_SUB(NOW(), INTERVAL 1 DAY))");
-        }
+        // No dummy notifications seeded
     }
 
     private static function ensurePasswordResetRequestsTable(): void {

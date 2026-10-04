@@ -142,20 +142,19 @@ include 'includes/header.php';
             </td>
             <td class="text-end pe-4">
               <?php if ($req['status'] === 'pending'): ?>
-              <div class="d-flex gap-2 justify-content-end">
-                <form method="POST" onsubmit="return confirm('ACC pengajuan dari <?= addslashes($req['name']) ?>?')">
+                <form method="POST" id="form-approve-<?= $req['id'] ?>">
                   <input type="hidden" name="action" value="approve">
                   <input type="hidden" name="request_id" value="<?= $req['id'] ?>">
                   <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?? generateCsrfToken() ?>">
-                  <button type="submit" class="btn btn-success btn-sm" style="border-radius:8px;">
+                  <button type="button" onclick="confirmResetAction('form-approve-<?= $req['id'] ?>', 'approve', '<?= htmlspecialchars(addslashes($req['name'])) ?>')" class="btn btn-success btn-sm" style="border-radius:8px;">
                     <i class="bi bi-check-lg me-1"></i>ACC
                   </button>
                 </form>
-                <form method="POST" onsubmit="return confirm('Tolak pengajuan dari <?= addslashes($req['name']) ?>?')">
+                <form method="POST" id="form-reject-<?= $req['id'] ?>">
                   <input type="hidden" name="action" value="reject">
                   <input type="hidden" name="request_id" value="<?= $req['id'] ?>">
                   <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?? generateCsrfToken() ?>">
-                  <button type="submit" class="btn btn-outline-danger btn-sm" style="border-radius:8px;">
+                  <button type="button" onclick="confirmResetAction('form-reject-<?= $req['id'] ?>', 'reject', '<?= htmlspecialchars(addslashes($req['name'])) ?>')" class="btn btn-outline-danger btn-sm" style="border-radius:8px;">
                     <i class="bi bi-x-lg me-1"></i>Tolak
                   </button>
                 </form>
@@ -174,5 +173,23 @@ include 'includes/header.php';
     </div>
   </div>
 </div>
+
+<script>
+function confirmResetAction(formId, action, name) {
+  const isApprove = action === 'approve';
+  appConfirm({
+    title: isApprove ? 'Setujui Pengajuan' : 'Tolak Pengajuan',
+    message: `Apakah Anda yakin ingin ${isApprove ? 'menyetujui (ACC)' : 'menolak'} pengajuan reset password dari ${name}?`,
+    icon: isApprove ? 'bi-shield-check' : 'bi-x-circle-fill',
+    type: isApprove ? 'info' : 'warning',
+    confirmText: isApprove ? 'Ya, Setujui' : 'Ya, Tolak',
+    confirmBtnClass: isApprove ? 'btn-success' : 'btn-danger'
+  }).then(confirmed => {
+    if (confirmed) {
+      document.getElementById(formId).submit();
+    }
+  });
+}
+</script>
 
 <?php include 'includes/footer.php'; ?>

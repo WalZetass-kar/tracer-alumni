@@ -1,6 +1,10 @@
 <?php
 namespace Controllers;
 
+require_once dirname(__DIR__) . '/config/session.php';
+require_once dirname(__DIR__) . '/config/Database.php';
+require_once dirname(__DIR__) . '/models/UserModel.php';
+
 use Models\UserModel;
 
 class ProfileController {

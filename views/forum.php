@@ -213,12 +213,12 @@ $currentUserName = htmlspecialchars($_SESSION['user_name'] ?? $currentUser['name
 <!-- ══ Modal: Buat Diskusi Baru ══ -->
 <div class="modal fade" id="new-thread-modal" tabindex="-1" aria-labelledby="newThreadModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-lg">
-    <div class="modal-content border-0 shadow-lg" style="border-radius:18px; overflow:hidden;">
-      <div class="modal-header bg-light border-0 py-3 px-4">
+    <div class="modal-content border-0 shadow-lg" style="border-radius:20px; overflow:hidden;">
+      <div class="modal-header border-bottom py-3 px-4 justify-content-between align-items-center bg-white">
         <h5 class="modal-title fw-bold text-admin-primary d-flex align-items-center gap-2" id="newThreadModalLabel">
           <i class="bi bi-pencil-square text-primary"></i> Mulai Topik Diskusi Baru
         </h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
       </div>
 
       <div class="modal-body p-4">
@@ -238,7 +238,7 @@ $currentUserName = htmlspecialchars($_SESSION['user_name'] ?? $currentUser['name
           <div class="row g-3">
             <div class="col-12 col-md-5">
               <label class="form-label fw-semibold small text-admin-primary">Kategori Topik</label>
-              <select name="category" id="nt-category" class="form-select form-select-sm py-2">
+              <select name="category" id="nt-category" class="form-select form-select-sm py-2" style="border-radius:10px;">
                 <option value="umum">💬 Umum &amp; Diskusi Bebas</option>
                 <option value="karir">💼 Karir, Lowongan &amp; Industri</option>
                 <option value="akademik">🎓 Akademik, Riset &amp; Studi Lanjut</option>
@@ -249,7 +249,7 @@ $currentUserName = htmlspecialchars($_SESSION['user_name'] ?? $currentUser['name
 
             <div class="col-12 col-md-7">
               <label class="form-label fw-semibold small text-admin-primary">Judul Diskusi</label>
-              <input type="text" name="title" id="nt-title" class="form-control form-control-sm py-2" placeholder="Tuliskan judul yang jelas &amp; ringkas..." required maxlength="150">
+              <input type="text" name="title" id="nt-title" class="form-control form-control-sm py-2" placeholder="Tuliskan judul yang jelas &amp; ringkas..." required maxlength="150" style="border-radius:10px;">
             </div>
 
             <div class="col-12">
@@ -257,17 +257,17 @@ $currentUserName = htmlspecialchars($_SESSION['user_name'] ?? $currentUser['name
                 <span>Isi &amp; Uraian Diskusi</span>
                 <span class="text-muted fw-normal" style="font-size:11px;">Mendukung format paragraf</span>
               </label>
-              <textarea name="content" id="nt-content" class="form-control" rows="6" placeholder="Uraikan pertanyaan, informasi, atau topik yang ingin Anda bagikan dengan sesama alumni..." required style="font-size:13.5px;"></textarea>
+              <textarea name="content" id="nt-content" class="form-control" rows="6" placeholder="Uraikan pertanyaan, informasi, atau topik yang ingin Anda bagikan dengan sesama alumni..." required style="font-size:13.5px; border-radius:10px;"></textarea>
             </div>
           </div>
 
-          <div id="nt-error" class="alert alert-danger d-none py-2 px-3 small mt-3 mb-0" style="border-radius:8px;"></div>
+          <div id="nt-error" class="alert alert-danger d-none py-2 px-3 small mt-3 mb-0" style="border-radius:10px;"></div>
 
           <div class="d-flex gap-2 justify-content-end mt-4 pt-2 border-top">
-            <button type="button" class="btn btn-outline-secondary px-3" data-bs-dismiss="modal" style="font-size:13px; border-radius:8px;">
+            <button type="button" class="btn btn-outline-secondary px-3" data-bs-dismiss="modal" style="font-size:13px; border-radius:10px;">
               Batal
             </button>
-            <button type="submit" class="btn btn-primary px-4 d-inline-flex align-items-center gap-1.5 shadow-sm" id="nt-submit-btn" style="font-size:13px; border-radius:8px; background:#0f2460; border-color:#0f2460;">
+            <button type="submit" class="btn btn-primary px-4 d-inline-flex align-items-center gap-1.5 shadow-sm" id="nt-submit-btn" style="font-size:13px; border-radius:10px; background:#0f2460; border-color:#0f2460;">
               <span id="nt-submit-text"><i class="bi bi-send-fill me-1"></i>Publikasikan Topik</span>
               <span id="nt-submit-spinner" class="d-none"><span class="spinner-border spinner-border-sm me-1"></span>Memproses...</span>
             </button>
@@ -447,10 +447,23 @@ $currentUserName = htmlspecialchars($_SESSION['user_name'] ?? $currentUser['name
     font-size: 13.5px;
     line-height: 1.6;
     word-break: break-word;
-  }
   @media (max-width: 576px) {
+    #btn-new-thread {
+      width: 100% !important;
+    }
+    .forum-stat-pill {
+      font-size: 11px !important;
+      padding: 4px 10px !important;
+    }
     .chat-bubble {
       max-width: 92%;
+      font-size: 13px !important;
+    }
+    .forum-search-group {
+      max-width: 100% !important;
+    }
+    .chat-textarea {
+      font-size: 16px !important;
     }
   }
 

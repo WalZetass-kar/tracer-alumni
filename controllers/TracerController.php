@@ -1,6 +1,8 @@
 <?php
 namespace Controllers;
 
+require_once dirname(__DIR__) . '/models/TracerModel.php';
+
 use Models\TracerModel;
 
 class TracerController {

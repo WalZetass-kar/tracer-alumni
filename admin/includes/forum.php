@@ -202,11 +202,11 @@ include 'includes/header.php';
                 <i class="bi bi-chat-fill"></i>
               </button>
               <!-- Hapus Thread -->
-              <form method="POST" class="d-inline" onsubmit="return confirm('Hapus thread ini beserta semua balasannya?')">
+              <form method="POST" id="del-thread-<?= $t['id'] ?>" class="d-inline">
                 <?= getCsrfTokenInput() ?>
                 <input type="hidden" name="action" value="delete_thread">
                 <input type="hidden" name="id" value="<?= $t['id'] ?>">
-                <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus Thread">
+                <button type="button" onclick="confirmDeleteThread('del-thread-<?= $t['id'] ?>', '<?= htmlspecialchars(addslashes($t['title'])) ?>')" class="btn btn-sm btn-outline-danger" title="Hapus Thread">
                   <i class="bi bi-trash"></i>
                 </button>
               </form>
@@ -223,13 +223,18 @@ include 'includes/header.php';
 <!-- Reply Modal -->
 <div class="modal fade" id="reply-modal" tabindex="-1">
   <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
-    <div class="modal-content border-0 shadow-lg" style="border-radius:16px;">
-      <div class="modal-header border-0 pb-0 px-4 pt-4">
-        <h5 class="fw-bold mb-0" style="color:#1e3a8a;" id="reply-modal-title">Balasan Thread</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    <div class="modal-content border-0 shadow-lg" style="border-radius:20px;">
+      <div class="modal-header border-bottom py-3 px-4 justify-content-between align-items-center bg-white">
+        <h5 class="fw-bold mb-0 d-flex align-items-center gap-2 text-dark" id="reply-modal-title" style="font-size:16px;">
+          <i class="bi bi-chat-dots-fill text-primary"></i> Balasan Diskusi
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
       </div>
-      <div class="modal-body px-4 pb-4" id="reply-modal-body">
+      <div class="modal-body p-4" id="reply-modal-body">
         <div class="text-center py-4"><div class="spinner-border spinner-border-sm" style="color:#1e3a8a;"></div></div>
+      </div>
+      <div class="modal-footer border-top bg-light py-2.5 px-4 d-flex justify-content-end">
+        <button type="button" class="btn btn-outline-secondary btn-sm px-3" data-bs-dismiss="modal" style="border-radius:10px;">Tutup</button>
       </div>
     </div>
   </div>
@@ -237,6 +242,39 @@ include 'includes/header.php';
 
 <script>
 const bsReplyModal = new bootstrap.Modal(document.getElementById('reply-modal'));
+
+function confirmDeleteThread(formId, title) {
+  appConfirm({
+    title: 'Hapus Thread Diskusi',
+    message: `Apakah Anda yakin ingin menghapus thread "${title}" beserta semua balasannya?`,
+    icon: 'bi-trash3-fill',
+    type: 'danger',
+    confirmText: 'Ya, Hapus Thread',
+    confirmBtnClass: 'btn-danger'
+  }).then(confirmed => {
+    if (confirmed) document.getElementById(formId).submit();
+  });
+}
+
+function confirmDeleteReply(replyId) {
+  appConfirm({
+    title: 'Hapus Balasan',
+    message: 'Apakah Anda yakin ingin menghapus balasan ini dari thread diskusi?',
+    icon: 'bi-trash3-fill',
+    type: 'danger',
+    confirmText: 'Ya, Hapus',
+    confirmBtnClass: 'btn-danger'
+  }).then(confirmed => {
+    if (confirmed) {
+      const f = document.createElement('form');
+      f.method = 'POST';
+      f.action = 'forum.php';
+      f.innerHTML = `<input type="hidden" name="action" value="delete_reply"><input type="hidden" name="id" value="${replyId}"><input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?? generateCsrfToken() ?>">`;
+      document.body.appendChild(f);
+      f.submit();
+    }
+  });
+}
 
 function loadReplies(threadId, title) {
   document.getElementById('reply-modal-title').textContent = title;
@@ -266,14 +304,9 @@ function loadReplies(threadId, title) {
                       <span class="fw-semibold" style="font-size:13px;color:#1e3a8a;">${escHtml(r.author_name)}</span>
                       <span class="text-muted ms-2" style="font-size:11px;">${r.time_ago}</span>
                     </div>
-                    <form method="POST" action="forum.php" class="d-inline" onsubmit="return confirm('Hapus balasan ini?')">
-                      <input type="hidden" name="csrf_token" value="${'<?= $_SESSION['csrf_token'] ?? generateCsrfToken() ?>'}">
-                      <input type="hidden" name="action" value="delete_reply">
-                      <input type="hidden" name="id" value="${r.id}">
-                      <button type="submit" class="btn btn-sm btn-outline-danger py-0 px-1" title="Hapus">
-                        <i class="bi bi-trash" style="font-size:12px;"></i>
-                      </button>
-                    </form>
+                    <button type="button" onclick="confirmDeleteReply('${r.id}')" class="btn btn-sm btn-outline-danger py-0 px-1" title="Hapus">
+                      <i class="bi bi-trash" style="font-size:12px;"></i>
+                    </button>
                   </div>
                   ${replyingTo}
                   <p class="mb-0 text-secondary" style="font-size:13px;white-space:pre-line;">${escHtml(r.content)}</p>

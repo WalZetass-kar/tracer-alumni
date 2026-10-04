@@ -39,8 +39,25 @@ use Models\TracerModel;
 use Models\QuestionnaireModel;
 use Models\ForumModel;
 
-// 1. Verify authentication
-AuthController::checkSessionOrRedirect();
+// Check for session
+if (session_status() === PHP_SESSION_NONE) {
+    require_once __DIR__ . '/config/session.php';
+    \startAppSession();
+}
+
+// 1. If admin is logged in, redirect to admin dashboard
+if (isset($_SESSION['admin_logged_in']) && $_SESSION['admin_logged_in'] === true && ($_SESSION['role'] ?? '') === 'admin') {
+    header("Location: admin/index.php");
+    exit;
+}
+
+// 2. If visitor is NOT logged in as alumni, load the institutional home portal directly on domain root
+// (staying cleanly on domain root without redirecting to login.php or redirecting to home.php URL)
+if (!isset($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'alumni') {
+    include __DIR__ . '/home.php';
+    exit;
+}
+
 $userId = $_SESSION['user_id'];
 
 // 2. Initialize Models

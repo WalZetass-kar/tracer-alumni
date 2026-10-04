@@ -28,7 +28,7 @@ $isQuestionnaireComplete = ((int)$questionnaireProgress >= 100);
               <p class="text-muted small mb-0" style="font-size:11.5px;">Anda memiliki <strong><?= count($appliedJobsMap) ?> berkas lamaran</strong> yang sedang diproses. Pantau status review secara real-time.</p>
             </div>
           </div>
-          <button type="button" class="btn btn-primary btn-sm px-3 py-1.5 fw-semibold d-inline-flex align-items-center justify-content-center gap-1.5 shadow-sm" style="font-size:12px; border-radius:8px; height:34px;" onclick="document.querySelector('.nav-item[data-page=\'profile\']').click(); setTimeout(() => document.getElementById('sec-lamaran')?.scrollIntoView({behavior:'smooth'}), 300);">
+          <button type="button" class="btn btn-primary btn-sm px-3 py-1.5 fw-semibold d-inline-flex align-items-center justify-content-center gap-1.5 shadow-sm" style="font-size:12px; border-radius:8px; height:34px;" onclick="document.querySelector('.nav-item[data-page=\'profil\']')?.click(); setTimeout(() => document.getElementById('sec-lamaran')?.scrollIntoView({behavior:'smooth'}), 300);">
             <i class="bi bi-clock-history"></i>
             <span>Cek Status Lamaran</span>
           </button>
@@ -164,6 +164,18 @@ $isQuestionnaireComplete = ((int)$questionnaireProgress >= 100);
           transform: translateY(-2px);
           box-shadow: 0 6px 12px rgba(30, 58, 138, 0.08);
           border-color: #3b82f6 !important;
+        }
+        @media (max-width: 576px) {
+          .stat-card {
+            padding: 12px 10px !important;
+          }
+          .stat-card .rounded-3 {
+            width: 38px !important;
+            height: 38px !important;
+          }
+          .stat-card .fs-5 {
+            font-size: 1.15rem !important;
+          }
         }
       </style>
     </section>

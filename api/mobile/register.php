@@ -61,13 +61,12 @@ try {
 
     // Insert
     $hashed = password_hash($password, PASSWORD_DEFAULT);
-    $sql = "INSERT INTO `users` (`username`, `password`, `password_plain`, `name`, `email`, `program`, `angkatan`, `tahun_lulus`, `role`) 
-            VALUES (:username, :password, :password_plain, :name, :email, :program, :angkatan, :tahun_lulus, 'alumni')";
+    $sql = "INSERT INTO `users` (`username`, `password`, `name`, `email`, `program`, `angkatan`, `tahun_lulus`, `role`) 
+            VALUES (:username, :password, :name, :email, :program, :angkatan, :tahun_lulus, 'alumni')";
     $stmt = $db->prepare($sql);
     $result = $stmt->execute([
         'username'       => $username,
         'password'       => $hashed,
-        'password_plain' => $password,
         'name'           => $name,
         'email'          => $email,
         'program'        => $program,

@@ -167,7 +167,9 @@ if (isset($_SESSION['user_id']) && ($_SESSION['role'] ?? '') === 'alumni') {
     }
     .alumni-link a:hover { color: #fff; text-decoration: underline; }
     @media (max-width: 480px) {
-      .login-card { padding: 32px 24px; }
+      body { padding: 16px 12px; }
+      .login-card { padding: 28px 20px; border-radius: 18px; }
+      .form-control { font-size: 16px !important; }
     }
   </style>
 </head>
@@ -201,6 +203,15 @@ if (isset($_SESSION['user_id']) && ($_SESSION['role'] ?? '') === 'alumni') {
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script>
+    // Clean up any legacy Service Worker that could block fetch requests
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function(registrations) {
+        for (var reg of registrations) {
+          reg.unregister();
+        }
+      }).catch(function(err) {});
+    }
+
     // Toggle password visibility
     document.getElementById('toggle-pw').addEventListener('click', function() {
       const pw = document.getElementById('admin-password');
@@ -239,7 +250,7 @@ if (isset($_SESSION['user_id']) && ($_SESSION['role'] ?? '') === 'alumni') {
         fd.append('password', password);
         fd.append('user_type', 'admin');
 
-        const resp = await fetch('../api/login.php', { method: 'POST', body: fd });
+        const resp = await fetch('api/login.php', { method: 'POST', body: fd });
         const data = await resp.json();
 
         if (data.success) {

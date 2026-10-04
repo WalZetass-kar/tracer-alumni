@@ -23,21 +23,26 @@ try {
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/theme.css?v=<?= time() ?>">
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function() {
-        navigator.serviceWorker.register('../sw.js').catch(function(err) {
-          console.debug('Admin SW note:', err);
-        });
+        navigator.serviceWorker.getRegistrations().then(function(registrations) {
+          for (var reg of registrations) {
+            reg.unregister();
+          }
+        }).catch(function(err) {});
       });
     }
     (function() {
-      if (localStorage.getItem('admin-sidebar-collapsed') === 'true' && window.innerWidth >= 992) {
-        document.documentElement.classList.add('admin-sidebar-collapsed');
-        document.addEventListener('DOMContentLoaded', function() {
-          document.body.classList.add('admin-sidebar-collapsed');
-        });
-      }
+      try {
+        if (localStorage.getItem('admin-sidebar-collapsed') === 'true' && window.innerWidth >= 992) {
+          document.documentElement.classList.add('admin-sidebar-collapsed');
+          document.addEventListener('DOMContentLoaded', function() {
+            document.body.classList.add('admin-sidebar-collapsed');
+          });
+        }
+      } catch (e) {}
     })();
   </script>
   <style>
@@ -48,6 +53,146 @@ try {
       --admin-sidebar-collapsed-w: 78px;
       --admin-topbar-h: 66px;
       --admin-gradient: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    }
+
+    /* ── Ultra-Sharp Modern Modal & Popup Overrides for Admin Panel ── */
+    .modal-backdrop {
+      --bs-backdrop-bg: #090d16;
+      --bs-backdrop-opacity: 0.65;
+      background-color: #090d16 !important;
+    }
+    .modal-backdrop.show {
+      opacity: 0.65 !important;
+      backdrop-filter: blur(8px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(8px) saturate(180%) !important;
+    }
+    .modal.fade .modal-dialog {
+      transform: scale(0.95) translateY(12px) !important;
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease !important;
+      opacity: 0;
+    }
+    .modal.show .modal-dialog {
+      transform: scale(1) translateY(0) !important;
+      opacity: 1 !important;
+    }
+    .modal-content {
+      border-radius: 20px !important;
+      border: 1px solid rgba(226, 232, 240, 0.9) !important;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(15, 23, 42, 0.04) !important;
+      background-color: #ffffff !important;
+      overflow: hidden !important;
+    }
+    .modal-header {
+      padding: 18px 24px !important;
+      background-color: #ffffff !important;
+      border-bottom: 1px solid #f1f5f9 !important;
+    }
+    .modal-body {
+      padding: 24px !important;
+      font-size: 0.925rem;
+      color: #334155;
+      line-height: 1.6;
+    }
+    .modal-footer {
+      padding: 16px 24px !important;
+      background-color: #f8fafc !important;
+      border-top: 1px solid #f1f5f9 !important;
+    }
+    .modal .btn-close {
+      width: 32px !important;
+      height: 32px !important;
+      padding: 0 !important;
+      background-size: 10px !important;
+      background-color: #f1f5f9 !important;
+      border-radius: 50% !important;
+      opacity: 0.65 !important;
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      border: 1px solid #e2e8f0 !important;
+    }
+    .modal .btn-close:hover {
+      opacity: 1 !important;
+      background-color: #e2e8f0 !important;
+      transform: scale(1.06) !important;
+    }
+    .modal .form-control,
+    .modal .form-select {
+      border-radius: 10px !important;
+      border: 1.5px solid #cbd5e1 !important;
+      font-size: 13.5px !important;
+      padding: 9px 13px !important;
+    }
+    .modal .form-control:focus,
+    .modal .form-select:focus {
+      border-color: #1e3a8a !important;
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12) !important;
+    }
+
+    /* ── Refined Confirmation Dialog (App Confirm) ── */
+    .app-confirm-dialog .modal-content {
+      border-radius: 22px !important;
+      padding: 28px 24px 22px !important;
+      text-align: center !important;
+      border: 1px solid rgba(226, 232, 240, 0.9) !important;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25) !important;
+      background: #ffffff !important;
+    }
+    .app-confirm-dialog .modal-body {
+      padding: 0 !important;
+    }
+    .app-confirm-icon-wrap {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 16px;
+    }
+    .app-confirm-icon-wrap.danger {
+      background-color: #fee2e2;
+      color: #ef4444;
+      border: 1px solid #fecaca;
+    }
+    .app-confirm-icon-wrap.warning {
+      background-color: #fef3c7;
+      color: #d97706;
+      border: 1px solid #fde68a;
+    }
+    .app-confirm-icon-wrap.info {
+      background-color: #e0f2fe;
+      color: #0284c7;
+      border: 1px solid #bfdbfe;
+    }
+    .app-confirm-icon-wrap.success {
+      background-color: #dcfce7;
+      color: #059669;
+      border: 1px solid #a7f3d0;
+    }
+    .app-confirm-title {
+      font-size: 17px !important;
+      font-weight: 700 !important;
+      color: #0f172a !important;
+      margin-bottom: 8px !important;
+      line-height: 1.35;
+    }
+    .app-confirm-text {
+      font-size: 13.5px !important;
+      color: #64748b !important;
+      line-height: 1.55;
+      margin-bottom: 22px !important;
+    }
+    .app-confirm-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+    .app-confirm-actions .btn {
+      flex: 1;
+      border-radius: 10px !important;
+      padding: 10px 16px !important;
+      font-weight: 600 !important;
+      font-size: 13.5px !important;
     }
     body { font-family: 'DM Sans', sans-serif; background: #f0f4ff; }
 
@@ -396,13 +541,15 @@ try {
     /* Responsive */
     @media (max-width: 991px) {
       #admin-sidebar { display: none !important; }
-      #admin-topbar { left: 0 !important; padding: 0 16px; }
-      #admin-main { margin-left: 0 !important; }
-      #admin-main .p-3, #admin-main .p-md-4 { padding: 16px !important; }
+      #admin-topbar { left: 0 !important; padding: 0 14px; height: 60px; }
+      #admin-main { margin-left: 0 !important; padding-top: 60px; }
+      #admin-main .p-3, #admin-main .p-md-4 { padding: 14px !important; }
     }
-    @media (max-width: 400px) {
-      #admin-topbar h5 { font-size: 15px !important; }
-      #admin-topbar p { display: none; }
+    @media (max-width: 576px) {
+      #admin-topbar h5 { font-size: 14px !important; }
+      #admin-topbar p { display: none !important; }
+      #admin-main .p-3, #admin-main .p-md-4 { padding: 10px !important; }
+      .admin-nav-item { min-height: 44px; font-size: 13.5px; }
     }
     * { box-sizing: border-box; }
   </style>
@@ -521,12 +668,12 @@ try {
   <header id="admin-topbar">
     <div class="d-flex align-items-center gap-2 gap-sm-3">
       <!-- Mobile Offcanvas Toggle -->
-      <button class="btn btn-light btn-sm d-lg-none rounded-3" data-bs-toggle="offcanvas" data-bs-target="#adminMobileSidebar" style="width:38px;height:38px;border:1px solid #e2e8f0;">
+      <button type="button" class="btn btn-light btn-sm d-lg-none rounded-3 d-inline-flex align-items-center justify-content-center p-0" id="admin-mobile-toggle-btn" data-bs-toggle="offcanvas" data-bs-target="#adminMobileSidebar" aria-controls="adminMobileSidebar" aria-label="Buka Menu" style="width:38px;height:38px;border:1px solid #e2e8f0;">
         <i class="bi bi-list fs-5"></i>
       </button>
 
       <!-- Desktop Sidebar Toggle -->
-      <button class="btn btn-light btn-sm d-none d-lg-inline-flex align-items-center justify-content-center rounded-3" id="admin-sidebar-toggle-btn" style="width:38px;height:38px;border:1px solid #e2e8f0;" title="Sembunyikan / Tampilkan Sidebar">
+      <button type="button" class="btn btn-light btn-sm d-none d-lg-inline-flex align-items-center justify-content-center rounded-3" id="admin-sidebar-toggle-btn" style="width:38px;height:38px;border:1px solid #e2e8f0;" title="Sembunyikan / Tampilkan Sidebar">
         <i class="bi bi-layout-sidebar-inset fs-6 text-secondary"></i>
       </button>
 
@@ -562,9 +709,9 @@ try {
   </header>
 
   <!-- ══ Mobile Offcanvas Sidebar ══ -->
-  <div class="offcanvas offcanvas-start" id="adminMobileSidebar" style="max-width:280px; border-right:1px solid #e2e8f0;">
+  <div class="offcanvas offcanvas-start" id="adminMobileSidebar" tabindex="-1" aria-labelledby="adminMobileSidebarLabel" style="max-width:280px; border-right:1px solid #e2e8f0; z-index:1060;">
     <div class="offcanvas-header" style="background:#ffffff; border-bottom:1px solid #f1f5f9; padding: 14px 16px;">
-      <div class="d-flex align-items-center gap-2">
+      <div class="d-flex align-items-center gap-2" id="adminMobileSidebarLabel">
         <div class="admin-brand-emblem" style="width:38px;height:38px;">
           <img src="../<?= htmlspecialchars(getSetting('campus_logo', 'assets/logo_univ.png')) ?>" alt="Logo">
         </div>
@@ -573,7 +720,7 @@ try {
           <div class="text-muted" style="font-size:11px;"><?= htmlspecialchars(getSetting('campus_short_name', 'UHTP')) ?></div>
         </div>
       </div>
-      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
     </div>
 
     <div class="admin-nav-wrap">

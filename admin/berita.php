@@ -10,7 +10,7 @@ require_once '../config/Database.php';
 $db = \Config\Database::getConnection();
 
 // Handle Create / Update
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['action'])) {
     if ($_POST['action'] === 'create' || $_POST['action'] === 'update') {
         verifyCsrfOrDie();
         $id          = !empty($_POST['id']) ? (int)$_POST['id'] : null;
@@ -265,69 +265,68 @@ include 'includes/header.php';
 
 <!-- ══ Modal Tambah / Edit Berita ══ -->
 <div class="modal fade" id="newsModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-lg modal-dialog-centered">
-    <div class="modal-content border-0 rounded-4 shadow">
-      
-      <div class="modal-header border-bottom py-3 px-4">
-        <h5 class="modal-title fw-bold" id="modal-title" style="color:#1e3a8a;">Tambah Berita Baru</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <form method="POST" action="berita.php" enctype="multipart/form-data" class="modal-content border-0 shadow-lg" style="border-radius:20px;">
+      <?= getCsrfTokenInput() ?>
+      <input type="hidden" name="action" id="form-action" value="create">
+      <input type="hidden" name="id" id="news-id" value="">
+      <input type="hidden" name="existing_image" id="existing-image" value="">
+
+      <div class="modal-header border-bottom py-3 px-4 justify-content-between align-items-center bg-white flex-shrink-0">
+        <h5 class="modal-title fw-bold text-dark mb-0 d-flex align-items-center gap-2" style="font-size:16px;">
+          <i class="bi bi-newspaper text-primary"></i>
+          <span id="modal-title">Tambah Berita Baru</span>
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
       </div>
 
-      <form method="POST" action="berita.php" enctype="multipart/form-data">
-        <?= getCsrfTokenInput() ?>
-        <input type="hidden" name="action" id="form-action" value="create">
-        <input type="hidden" name="id" id="news-id" value="">
-        <input type="hidden" name="existing_image" id="existing-image" value="">
-
-        <div class="modal-body p-4">
-          <!-- Judul Berita -->
-          <div class="mb-3">
-            <label for="news-title" class="form-label fw-semibold" style="font-size:13px;">Judul Berita <span class="text-danger">*</span></label>
-            <input type="text" class="form-control rounded-3" id="news-title" name="title" placeholder="Contoh: Wisuda Periode Semester Genap 2026" required>
-          </div>
-
-          <!-- Ringkasan / Deskripsi Singkat -->
-          <div class="mb-3">
-            <label for="news-description" class="form-label fw-semibold" style="font-size:13px;">Ringkasan Singkat (Lead Text) <span class="text-danger">*</span></label>
-            <textarea class="form-control rounded-3" id="news-description" name="description" rows="2" placeholder="Deskripsi singkat yang tampil pada kartu berita di halaman utama (1-2 kalimat)..." required></textarea>
-            <div class="text-muted" style="font-size:11.5px; margin-top:3px;">Ringkasan ini akan tampil pada cuplikan berita di landing page.</div>
-          </div>
-
-          <!-- Isi Berita Lengkap -->
-          <div class="mb-3">
-            <label for="news-content" class="form-label fw-semibold" style="font-size:13px;">Isi Lengkap Berita <span class="text-danger">*</span></label>
-            <textarea class="form-control rounded-3" id="news-content" name="content" rows="6" placeholder="Tuliskan isi berita, detail pengumuman, atau artikel secara menyeluruh..." required></textarea>
-          </div>
-
-          <!-- Upload Gambar / URL Gambar -->
-          <div class="row g-3 mb-2">
-            <div class="col-md-6">
-              <label for="news-image-file" class="form-label fw-semibold" style="font-size:13px;">Unggah File Gambar</label>
-              <input type="file" class="form-control rounded-3" id="news-image-file" name="image_file" accept="image/jpeg,image/png,image/webp,image/jpg" onchange="previewSelectedImage(this)">
-              <div class="text-muted" style="font-size:11px; margin-top:3px;">JPG, PNG, WEBP (Maksimal 5MB)</div>
-            </div>
-            <div class="col-md-6">
-              <label for="news-image-url" class="form-label fw-semibold" style="font-size:13px;">Atau Menggunakan URL Gambar Eksternal</label>
-              <input type="url" class="form-control rounded-3" id="news-image-url" name="image_url" placeholder="https://domain.com/gambar.jpg" oninput="previewUrlImage(this.value)">
-              <div class="text-muted" style="font-size:11px; margin-top:3px;">Opsional: Tautan langsung dari internet</div>
-            </div>
-          </div>
-
-          <!-- Pratinjau Gambar -->
-          <div id="image-preview-wrap" class="mt-3 p-3 bg-light rounded-3 border text-center" style="display:none;">
-            <div class="text-muted small mb-2">Pratinjau Gambar Banner:</div>
-            <img id="image-preview" src="" alt="Pratinjau" class="rounded-3 shadow-sm object-fit-cover" style="max-height: 160px; max-width: 100%;">
-          </div>
-
+      <div class="modal-body p-4" style="overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; max-height:calc(85vh - 130px);">
+        <!-- Judul Berita -->
+        <div class="mb-3">
+          <label for="news-title" class="form-label fw-semibold" style="font-size:13px;">Judul Berita <span class="text-danger">*</span></label>
+          <input type="text" class="form-control rounded-3" id="news-title" name="title" placeholder="Contoh: Wisuda Periode Semester Genap 2026" required>
         </div>
 
-        <div class="modal-footer border-top py-3 px-4">
-          <button type="button" class="btn btn-light rounded-3 px-3" data-bs-dismiss="modal">Batal</button>
-          <button type="submit" class="btn btn-primary rounded-3 px-4 fw-semibold" id="btn-submit-modal">Simpan Publikasi</button>
+        <!-- Ringkasan / Deskripsi Singkat -->
+        <div class="mb-3">
+          <label for="news-description" class="form-label fw-semibold" style="font-size:13px;">Ringkasan Singkat (Lead Text) <span class="text-danger">*</span></label>
+          <textarea class="form-control rounded-3" id="news-description" name="description" rows="2" placeholder="Deskripsi singkat yang tampil pada kartu berita di halaman utama (1-2 kalimat)..." required></textarea>
+          <div class="text-muted" style="font-size:11.5px; margin-top:3px;">Ringkasan ini akan tampil pada cuplikan berita di landing page.</div>
         </div>
-      </form>
 
-    </div>
+        <!-- Isi Berita Lengkap -->
+        <div class="mb-3">
+          <label for="news-content" class="form-label fw-semibold" style="font-size:13px;">Isi Lengkap Berita <span class="text-danger">*</span></label>
+          <textarea class="form-control rounded-3" id="news-content" name="content" rows="6" placeholder="Tuliskan isi berita, detail pengumuman, atau artikel secara menyeluruh..." required></textarea>
+        </div>
+
+        <!-- Upload Gambar / URL Gambar -->
+        <div class="row g-3 mb-2">
+          <div class="col-md-6">
+            <label for="news-image-file" class="form-label fw-semibold" style="font-size:13px;">Unggah File Gambar</label>
+            <input type="file" class="form-control rounded-3" id="news-image-file" name="image_file" accept="image/jpeg,image/png,image/webp,image/jpg" onchange="previewSelectedImage(this)">
+            <div class="text-muted" style="font-size:11px; margin-top:3px;">JPG, PNG, WEBP (Maksimal 5MB)</div>
+          </div>
+          <div class="col-md-6">
+            <label for="news-image-url" class="form-label fw-semibold" style="font-size:13px;">Atau Menggunakan URL Gambar Eksternal</label>
+            <input type="url" class="form-control rounded-3" id="news-image-url" name="image_url" placeholder="https://domain.com/gambar.jpg" oninput="previewUrlImage(this.value)">
+            <div class="text-muted" style="font-size:11px; margin-top:3px;">Opsional: Tautan langsung dari internet</div>
+          </div>
+        </div>
+
+        <!-- Pratinjau Gambar -->
+        <div id="image-preview-wrap" class="mt-3 p-3 bg-light rounded-3 border text-center" style="display:none;">
+          <div class="text-muted small mb-2">Pratinjau Gambar Banner:</div>
+          <img id="image-preview" src="" alt="Pratinjau" class="rounded-3 shadow-sm object-fit-cover" style="max-height: 160px; max-width: 100%;">
+        </div>
+
+      </div>
+
+      <div class="modal-footer border-top bg-light py-2.5 px-4 d-flex justify-content-end gap-2 flex-shrink-0">
+        <button type="button" class="btn btn-outline-secondary btn-sm px-3" data-bs-dismiss="modal" style="border-radius:10px;">Batal</button>
+        <button type="submit" class="btn btn-primary btn-sm px-3 shadow-sm" id="btn-submit-modal" style="border-radius:10px; background:#0f2460; border-color:#0f2460;"><i class="bi bi-save me-1"></i>Simpan Publikasi</button>
+      </div>
+    </form>
   </div>
 </div>
 
@@ -424,7 +423,15 @@ function previewUrlImage(url) {
 }
 
 function deleteNews(id, title) {
-  if (confirm(`Apakah Anda yakin ingin menghapus berita:\n"${title}"?`)) {
+  appConfirm({
+    title: 'Hapus Berita / Agenda',
+    message: `Apakah Anda yakin ingin menghapus berita "${title}"? Artikel ini tidak akan dapat dipulihkan.`,
+    icon: 'bi-trash3-fill',
+    type: 'danger',
+    confirmText: 'Ya, Hapus Berita',
+    confirmBtnClass: 'btn-danger'
+  }).then(confirmed => {
+    if (!confirmed) return;
     const form = document.createElement('form');
     form.method = 'POST';
     form.action = 'berita.php';
@@ -449,7 +456,7 @@ function deleteNews(id, title) {
 
     document.body.appendChild(form);
     form.submit();
-  }
+  });
 }
 </script>
 

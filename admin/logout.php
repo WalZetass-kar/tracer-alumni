@@ -8,5 +8,5 @@ startAppSession();
 $_SESSION = [];
 session_destroy();
 
-header("Location: ../home.php");
+header("Location: login.php");
 exit;

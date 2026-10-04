@@ -1,6 +1,9 @@
 <?php
 namespace Controllers;
 
+require_once dirname(__DIR__) . '/models/NewsModel.php';
+require_once dirname(__DIR__) . '/models/JobModel.php';
+
 use Models\NewsModel;
 use Models\JobModel;
 

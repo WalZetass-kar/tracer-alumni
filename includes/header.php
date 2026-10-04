@@ -1,7 +1,8 @@
 <?php
 require_once dirname(__DIR__) . '/config/Settings.php';
 $name = htmlspecialchars($currentUser['name'] ?? 'Alumni');
-$avatarUrl = !empty($currentUser['avatar']) ? htmlspecialchars($currentUser['avatar']) : 'https://images.pexels.com/photos/5675489/pexels-photo-5675489.jpeg?auto=compress&cs=tinysrgb&w=120';
+$rawAvatar = $currentUser['avatar'] ?? '';
+$avatarUrl = (!empty($rawAvatar) && !str_contains($rawAvatar, 'pexels.com')) ? htmlspecialchars($rawAvatar) : 'assets/default_avatar.svg';
 ?>
 <!doctype html>
 <html lang="id">
@@ -18,9 +19,11 @@ $avatarUrl = !empty($currentUser['avatar']) ? htmlspecialchars($currentUser['ava
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function() {
-        navigator.serviceWorker.register('sw.js').catch(function(err) {
-          console.debug('SW note:', err);
-        });
+        navigator.serviceWorker.getRegistrations().then(function(registrations) {
+          for (var reg of registrations) {
+            reg.unregister();
+          }
+        }).catch(function(err) {});
       });
     }
     (function() {
@@ -430,16 +433,18 @@ $avatarUrl = !empty($currentUser['avatar']) ? htmlspecialchars($currentUser['ava
       background: #fff;
       box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
-    /* Offcanvas sidebar mobile */
+    /* Offcanvas sidebar & mobile topbar */
     @media (max-width: 991px) {
       #sidebar { display: none !important; }
-      #topbar { left: 0 !important; padding: 0 16px; }
-      #main-content { margin-left: 0 !important; }
+      #topbar { left: 0 !important; padding: 0 14px; height: 60px; }
+      #main-content { margin-left: 0 !important; padding-top: 60px; }
       .navbar-user-name { display: none; }
     }
-    @media (max-width: 400px) {
-      #topbar h2 { font-size: 15px !important; }
-      #topbar p { display: none; }
+    @media (max-width: 576px) {
+      #topbar h2 { font-size: 14.5px !important; }
+      #topbar-greeting { display: none !important; }
+      #main-content > div { padding: 12px 10px !important; }
+      #mobileSidebar .nav-item { min-height: 44px !important; font-size: 13.5px; }
     }
     /* Notification dropdown */
     #notif-dropdown {
@@ -478,6 +483,11 @@ $avatarUrl = !empty($currentUser['avatar']) ? htmlspecialchars($currentUser['ava
       inset: 0;
       background: rgba(0,0,0,0.4);
       z-index: 1998;
+      pointer-events: none;
+    }
+    #notif-backdrop.active {
+      display: block !important;
+      pointer-events: auto !important;
     }
     @media (max-width: 767px) {
       #notif-dropdown {
@@ -609,13 +619,13 @@ $avatarUrl = !empty($currentUser['avatar']) ? htmlspecialchars($currentUser['ava
   <header id="topbar">
     <div class="d-flex align-items-center gap-2">
       <!-- Toggle Sidebar / Menu -->
-      <button class="btn btn-light btn-sm rounded-3 d-inline-flex align-items-center justify-content-center p-0" id="sidebar-toggle-btn" style="width:38px;height:38px;border:1px solid #e2e8f0;" title="Sembunyikan / Tampilkan Menu" aria-label="Toggle Menu">
+      <button type="button" class="btn btn-light btn-sm rounded-3 d-inline-flex align-items-center justify-content-center p-0" id="sidebar-toggle-btn" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-controls="mobileSidebar" style="width:38px;height:38px;border:1px solid #e2e8f0;" title="Sembunyikan / Tampilkan Menu" aria-label="Toggle Menu">
         <i class="bi bi-list fs-5 text-secondary"></i>
       </button>
 
       <div>
         <h2 class="mb-0 fw-bold" style="font-size:17px;color:#1e3a8a;" id="navbar-page-title">Dashboard Alumni</h2>
-        <p class="mb-0 text-muted d-inline-flex align-items-center gap-1" style="font-size:11.5px;" id="topbar-greeting">
+        <p class="mb-0 text-muted d-none d-sm-inline-flex align-items-center gap-1" style="font-size:11.5px;" id="topbar-greeting">
           <span>Selamat pagi</span>
           <i class="bi bi-sun-fill text-warning"></i>
         </p>
@@ -657,9 +667,9 @@ $avatarUrl = !empty($currentUser['avatar']) ? htmlspecialchars($currentUser['ava
   </header>
 
   <!-- Mobile Offcanvas Sidebar -->
-  <div class="offcanvas offcanvas-start border-0 shadow-lg" id="mobileSidebar" style="max-width:280px; border-radius:0 20px 20px 0;">
+  <div class="offcanvas offcanvas-start border-0 shadow-lg" id="mobileSidebar" tabindex="-1" aria-labelledby="mobileSidebarLabel" style="max-width:280px; border-radius:0 20px 20px 0; z-index:1060;">
     <div class="sidebar-brand-box justify-content-between">
-      <div class="d-flex align-items-center gap-2">
+      <div class="d-flex align-items-center gap-2" id="mobileSidebarLabel">
         <div class="sidebar-brand-emblem">
           <img src="<?= htmlspecialchars(getSetting('campus_logo', 'assets/logo_univ.png')) ?>" alt="<?= htmlspecialchars(getSetting('campus_short_name', 'Kampus')) ?>">
         </div>

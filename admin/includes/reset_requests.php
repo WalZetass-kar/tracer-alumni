@@ -130,12 +130,12 @@ include 'includes/header.php';
 <!-- Reset Link Modal -->
 <div class="modal fade" id="link-modal" tabindex="-1">
   <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content border-0 shadow-lg" style="border-radius:16px;">
-      <div class="modal-header border-0 pb-0">
-        <h5 class="modal-title fw-bold text-admin-primary">
-          <i class="bi bi-link-45deg me-2"></i>Link Reset Password
+    <div class="modal-content border-0 shadow-lg" style="border-radius:20px;">
+      <div class="modal-header border-bottom py-3 px-4 justify-content-between align-items-center bg-white">
+        <h5 class="modal-title fw-bold text-admin-primary mb-0 d-flex align-items-center gap-2" style="font-size:16px;">
+          <i class="bi bi-link-45deg text-primary"></i> Link Reset Password
         </h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
       </div>
       <div class="modal-body p-4">
         <p class="text-muted small mb-3">
@@ -170,8 +170,18 @@ function showAlert(msg, type = 'success') {
 }
 
 function handleRequest(id, action) {
-  const label = action === 'approve' ? 'menyetujui' : 'menolak';
-  if (!confirm(`Apakah Anda yakin ingin ${label} permintaan ini?`)) return;
+  const isApprove = action === 'approve';
+  const label = isApprove ? 'menyetujui' : 'menolak';
+  
+  appConfirm({
+    title: isApprove ? 'Setujui Reset Password' : 'Tolak Permintaan Reset',
+    message: `Apakah Anda yakin ingin ${label} permintaan reset kata sandi alumni ini?`,
+    icon: isApprove ? 'bi-shield-check' : 'bi-x-circle-fill',
+    type: isApprove ? 'info' : 'warning',
+    confirmText: isApprove ? 'Ya, Setujui' : 'Ya, Tolak Permintaan',
+    confirmBtnClass: isApprove ? 'btn-primary' : 'btn-warning'
+  }).then(confirmed => {
+    if (!confirmed) return;
 
   const fd = new FormData();
   fd.append('id', id);
@@ -199,6 +209,7 @@ function handleRequest(id, action) {
       }
     })
     .catch(() => showAlert('Terjadi kesalahan jaringan.', 'danger'));
+  });
 }
 
 function showResetLink(token) {

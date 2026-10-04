@@ -2,6 +2,7 @@
 scratch/
 *.tmp
 *.log
+*.zip
 
 # Session files & temporary backups
 storage/sessions/

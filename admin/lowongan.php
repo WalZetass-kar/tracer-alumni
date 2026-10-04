@@ -222,14 +222,17 @@ include 'includes/header.php';
 <!-- Create/Edit Modal -->
 <div class="modal fade" id="job-modal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-    <form method="POST" enctype="multipart/form-data" class="modal-content border-0 shadow-lg" style="border-radius:16px; overflow:hidden;">
+    <form method="POST" enctype="multipart/form-data" class="modal-content border-0 shadow-lg" style="border-radius:20px;">
       <?= getCsrfTokenInput() ?>
       <input type="hidden" name="existing_thumbnail" id="existing-thumbnail" value="">
-      <div class="modal-header border-0 pb-0">
-        <h5 class="modal-title fw-bold text-admin-primary" id="modal-title">Tambah Lowongan</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      <div class="modal-header border-bottom py-3 px-4 justify-content-between align-items-center bg-white flex-shrink-0">
+        <h5 class="modal-title fw-bold text-admin-primary mb-0 d-flex align-items-center gap-2">
+          <i class="bi bi-briefcase-fill text-primary"></i>
+          <span id="modal-title">Tambah Lowongan</span>
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
       </div>
-      <div class="modal-body p-4">
+      <div class="modal-body p-4" style="overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; max-height:calc(85vh - 130px);">
         <input type="hidden" name="action" id="form-action" value="create">
         <input type="hidden" name="id" id="job-id">
 
@@ -298,9 +301,9 @@ include 'includes/header.php';
           </div>
         </div>
       </div>
-      <div class="modal-footer border-0">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-        <button type="submit" class="btn btn-primary px-4"><i class="bi bi-save me-1"></i>Simpan</button>
+      <div class="modal-footer bg-light border-top py-2.5 px-4 d-flex justify-content-end gap-2 flex-shrink-0">
+        <button type="button" class="btn btn-outline-secondary btn-sm px-3" data-bs-dismiss="modal" style="border-radius:10px;">Batal</button>
+        <button type="submit" class="btn btn-primary btn-sm px-3 shadow-sm" style="border-radius:10px; background:#0f2460; border-color:#0f2460;"><i class="bi bi-save me-1"></i>Simpan Lowongan</button>
       </div>
     </form>
   </div>
@@ -373,7 +376,15 @@ function editJob(job) {
 }
 
 function deleteJob(id, title) {
-  if (confirm(`Apakah Anda yakin ingin menghapus lowongan "${title}"?`)) {
+  appConfirm({
+    title: 'Hapus Lowongan Pekerjaan',
+    message: `Apakah Anda yakin ingin menghapus lowongan "${title}"? Data lowongan dan berkas pelamar terkait akan ikut terhapus.`,
+    icon: 'bi-trash3-fill',
+    type: 'danger',
+    confirmText: 'Ya, Hapus Lowongan',
+    confirmBtnClass: 'btn-danger'
+  }).then(confirmed => {
+    if (!confirmed) return;
     const form = document.createElement('form');
     form.method = 'POST';
     form.action = 'lowongan.php';
@@ -384,7 +395,7 @@ function deleteJob(id, title) {
     });
     document.body.appendChild(form);
     form.submit();
-  }
+  });
 }
 </script>
 

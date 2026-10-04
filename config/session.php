@@ -79,7 +79,7 @@ function startAppSession(): void {
                "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com https://unpkg.com; " .
                "font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com; " .
                "img-src 'self' data: https://images.pexels.com https://ui-avatars.com; " .
-               "connect-src 'self'; " .
+               "connect-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com; " .
                "frame-ancestors 'none';";
         header($csp);
     }

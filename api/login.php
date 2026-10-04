@@ -27,20 +27,28 @@ if (session_status() === PHP_SESSION_NONE) {
     startAppSession();
 }
 
+if ($userType === 'admin') {
+    echo json_encode([
+        'success' => false,
+        'message' => 'Portal ini khusus untuk Alumni. Administrator silakan login melalui halaman login admin.'
+    ]);
+    exit;
+}
+
 try {
     $auth = new AuthController();
-    $result = $auth->login($username, $password, $userType);
+    $result = $auth->loginAlumni($username, $password);
 } catch (Throwable $e) {
     error_log("Login API fatal error: " . $e->getMessage());
     http_response_code(500);
     echo json_encode([
         'success' => false,
-        'message' => 'Login gagal diproses. Periksa konfigurasi server atau database hosting.'
+        'message' => 'Login alumni gagal diproses. Periksa konfigurasi server.'
     ]);
     exit;
 }
 
-if ($result['success']) {
+if (!empty($result['success'])) {
     $result['redirect'] = 'index.php';
 }
 

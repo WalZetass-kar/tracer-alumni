@@ -70,6 +70,7 @@ $tracerPct = $alumniCount > 0 ? round(($tracerCount / $alumniCount) * 100) : 0;
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.css?v=<?= time() ?>">
   <style>
     /* ── Institutional Design Tokens (Antislop: No AI Gradients or Glowing Orbs) ── */
     :root {
@@ -86,6 +87,66 @@ $tracerPct = $alumniCount > 0 ? round(($tracerCount / $alumniCount) * 100) : 0;
 
     *, *::before, *::after {
       box-sizing: border-box;
+    }
+
+    /* ── Ultra-Sharp Modern Modal & Popup Overrides ── */
+    .modal-backdrop {
+      --bs-backdrop-bg: #090d16;
+      --bs-backdrop-opacity: 0.65;
+      background-color: #090d16 !important;
+    }
+    .modal-backdrop.show {
+      opacity: 0.65 !important;
+      backdrop-filter: blur(8px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(8px) saturate(180%) !important;
+    }
+    .modal.fade .modal-dialog {
+      transform: scale(0.95) translateY(12px) !important;
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease !important;
+      opacity: 0;
+    }
+    .modal.show .modal-dialog {
+      transform: scale(1) translateY(0) !important;
+      opacity: 1 !important;
+    }
+    .modal-content {
+      border-radius: 20px !important;
+      border: 1px solid rgba(226, 232, 240, 0.9) !important;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(15, 23, 42, 0.04) !important;
+      background-color: #ffffff !important;
+      overflow: hidden !important;
+    }
+    .modal-header {
+      padding: 18px 24px !important;
+      background-color: #ffffff !important;
+      border-bottom: 1px solid #f1f5f9 !important;
+    }
+    .modal-body {
+      padding: 24px !important;
+      font-size: 0.925rem;
+      color: #334155;
+      line-height: 1.6;
+    }
+    .modal-footer {
+      padding: 16px 24px !important;
+      background-color: #f8fafc !important;
+      border-top: 1px solid #f1f5f9 !important;
+    }
+    .modal .btn-close {
+      width: 32px !important;
+      height: 32px !important;
+      padding: 0 !important;
+      background-size: 10px !important;
+      background-color: #f1f5f9 !important;
+      border-radius: 50% !important;
+      opacity: 0.65 !important;
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      border: 1px solid #e2e8f0 !important;
+    }
+    .modal .btn-close:hover {
+      opacity: 1 !important;
+      background-color: #e2e8f0 !important;
+      transform: scale(1.06) !important;
     }
 
     body {
@@ -235,7 +296,44 @@ $tracerPct = $alumniCount > 0 ? round(($tracerCount / $alumniCount) * 100) : 0;
     @media (max-width: 991.98px) {
       .hero-section {
         min-height: auto;
-        padding: 56px 0 64px;
+        padding: 44px 0 52px;
+      }
+    }
+    @media (max-width: 576px) {
+      .main-navbar {
+        height: 52px;
+      }
+      .hero-section {
+        padding: 32px 0 40px;
+      }
+      .hero-cta-buttons {
+        flex-direction: column !important;
+        width: 100%;
+        gap: 10px !important;
+      }
+      .hero-cta-buttons .btn-hero-solid,
+      .hero-cta-buttons .btn-hero-outline {
+        width: 100% !important;
+        height: 44px;
+      }
+      .section-wrap {
+        padding: 36px 0;
+      }
+      .career-trust-banner, .workflow-cta-banner {
+        flex-direction: column;
+        align-items: stretch !important;
+        padding: 18px 16px;
+      }
+      .career-trust-banner .btn-solid-navy,
+      .workflow-cta-banner .btn-solid-navy,
+      .workflow-cta-banner .btn-outline-navy {
+        width: 100%;
+        justify-content: center;
+      }
+      .workflow-cta-banner .d-flex.align-items-center.gap-2.flex-wrap {
+        flex-direction: column;
+        width: 100%;
+        gap: 8px !important;
       }
     }
     .hero-headline {
@@ -644,6 +742,39 @@ $tracerPct = $alumniCount > 0 ? round(($tracerCount / $alumniCount) * 100) : 0;
     .site-footer a:hover {
       color: #ffffff;
     }
+
+    /* ── Scroll Reveal Animations ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.55s cubic-bezier(0.22, 0.61, 0.36, 1),
+                  transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    .reveal.reveal-fade {
+      transform: none;
+    }
+    .reveal.reveal-left {
+      transform: translateX(-28px);
+    }
+    .reveal.reveal-right {
+      transform: translateX(28px);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+    /* Stagger delay untuk grid items */
+    .reveal-stagger > .reveal:nth-child(1) { transition-delay: 0s; }
+    .reveal-stagger > .reveal:nth-child(2) { transition-delay: 0.08s; }
+    .reveal-stagger > .reveal:nth-child(3) { transition-delay: 0.16s; }
+    .reveal-stagger > .reveal:nth-child(4) { transition-delay: 0.24s; }
+    .reveal-stagger > .reveal:nth-child(5) { transition-delay: 0.32s; }
+    .reveal-stagger > .reveal:nth-child(6) { transition-delay: 0.40s; }
+
+    /* Navbar shadow saat scroll */
+    .main-navbar.scrolled {
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
+    }
   </style>
 </head>
 <body>
@@ -653,15 +784,16 @@ $tracerPct = $alumniCount > 0 ? round(($tracerCount / $alumniCount) * 100) : 0;
     <div class="container d-flex align-items-center justify-content-between">
       
       <!-- Brand Logo & Name -->
-      <a href="home.php" class="d-flex align-items-center gap-2.5 text-decoration-none">
+      <a href="home.php" class="d-flex align-items-center gap-2 text-decoration-none min-w-0">
         <div class="brand-logo-frame">
           <img src="<?= htmlspecialchars($campusLogo) ?>" alt="<?= htmlspecialchars($campusShort) ?>">
         </div>
-        <div class="d-flex flex-column justify-content-center">
-          <div class="fw-bold" style="font-size:14px; color:var(--brand-navy); line-height:1.2;">
-            <?= htmlspecialchars($campusName) ?>
+        <div class="d-flex flex-column justify-content-center min-w-0">
+          <div class="fw-bold text-truncate" style="font-size:13.5px; color:var(--brand-navy); line-height:1.2;">
+            <span class="d-none d-sm-inline"><?= htmlspecialchars($campusName) ?></span>
+            <span class="d-inline d-sm-none"><?= htmlspecialchars($campusShort) ?> Pekanbaru</span>
           </div>
-          <div class="text-muted" style="font-size:11.5px; line-height:1.2;">
+          <div class="text-muted text-truncate d-none d-sm-block" style="font-size:11px; line-height:1.2;">
             <?= htmlspecialchars($systemTitle) ?>
           </div>
         </div>
@@ -678,14 +810,15 @@ $tracerPct = $alumniCount > 0 ? round(($tracerCount / $alumniCount) * 100) : 0;
       </nav>
 
       <!-- Auth Actions -->
-      <div class="d-flex align-items-center gap-2">
+      <div class="d-flex align-items-center gap-1.5 gap-sm-2 flex-shrink-0">
         <a href="login.php" class="btn-outline-navy d-none d-sm-inline-flex">
           <i class="bi bi-box-arrow-in-right"></i>
           <span>Masuk</span>
         </a>
-        <a href="register.php" class="btn-solid-navy">
+        <a href="register.php" class="btn-solid-navy px-2.5 px-sm-3">
           <i class="bi bi-person-plus-fill"></i>
-          <span>Registrasi Alumni</span>
+          <span class="d-none d-sm-inline">Registrasi Alumni</span>
+          <span class="d-inline d-sm-none">Daftar</span>
         </a>
         <!-- Mobile Toggle -->
         <button class="btn btn-outline-secondary btn-sm d-lg-none d-inline-flex align-items-center justify-content-center p-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#navDrawer" aria-label="Menu Navigasi" style="width:38px;height:38px;border-radius:8px;">
@@ -741,7 +874,7 @@ $tracerPct = $alumniCount > 0 ? round(($tracerCount / $alumniCount) * 100) : 0;
             Sistem resmi <?= htmlspecialchars($campusName) ?> untuk mengumpulkan data transisi lulusan menuju dunia kerja, menilai keselarasan kurikulum vokasi, serta pendataan rekam jejak karir alumni.
           </p>
 
-          <div class="d-flex align-items-center gap-3 flex-wrap mb-4">
+          <div class="d-flex align-items-center gap-3 flex-wrap mb-4 hero-cta-buttons">
             <a href="login.php" class="btn-hero-solid">
               <i class="bi bi-pencil-square"></i>
               <span>Isi Kuesioner Tracer Study</span>
@@ -773,16 +906,16 @@ $tracerPct = $alumniCount > 0 ? round(($tracerCount / $alumniCount) * 100) : 0;
   <!-- ══ 4. TUJUAN & LANDASAN TRACER STUDY ══ -->
   <section class="section-wrap" id="tujuan">
     <div class="container">
-      <div class="section-kicker">Landasan &amp; Relevansi</div>
-      <h2 class="section-heading">Tujuan Penyelenggaraan Tracer Study</h2>
-      <p class="section-desc">
+      <div class="section-kicker reveal reveal-fade">Landasan &amp; Relevansi</div>
+      <h2 class="section-heading reveal">Tujuan Penyelenggaraan Tracer Study</h2>
+      <p class="section-desc reveal">
         Data yang Anda isikan berkontribusi langsung pada akreditasi program studi dan pemutakhiran materi ajar agar sesuai dengan kebutuhan industri masa kini.
       </p>
 
-      <div class="row g-4 align-items-start">
+      <div class="row g-4 align-items-start reveal-stagger">
         
         <!-- Left: 3 Concrete Pillars -->
-        <div class="col-lg-6">
+        <div class="col-lg-6 reveal reveal-left">
           <div class="d-flex flex-column gap-3">
             <div class="p-3 bg-white border rounded-3 d-flex gap-3">
               <div class="rounded p-2.5 d-flex align-items-center justify-content-center flex-shrink-0" style="width:40px;height:40px;background:#eff6ff;color:var(--brand-blue);">
@@ -823,7 +956,7 @@ $tracerPct = $alumniCount > 0 ? round(($tracerCount / $alumniCount) * 100) : 0;
         </div>
 
         <!-- Right: Status Penyerapan Riil -->
-        <div class="col-lg-6">
+        <div class="col-lg-6 reveal reveal-right">
           <div class="p-4 bg-white border rounded-3 h-100">
             <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
               <div>
@@ -868,7 +1001,7 @@ $tracerPct = $alumniCount > 0 ? round(($tracerCount / $alumniCount) * 100) : 0;
   <section class="section-wrap" id="loker">
     <div class="container">
       <div class="d-flex align-items-end justify-content-between flex-wrap gap-2 mb-4">
-        <div>
+        <div class="reveal">
           <div class="section-kicker">Kemitraan Industri &amp; Bursa Karir</div>
           <h2 class="section-heading mb-0">Lowongan Karir Terverifikasi</h2>
           <div class="text-muted" style="font-size:13.5px;">Peluang kerja resmi dari perusahaan rekanan bagi alumni dan lulusan baru</div>
@@ -982,9 +1115,9 @@ $tracerPct = $alumniCount > 0 ? round(($tracerCount / $alumniCount) * 100) : 0;
   <!-- ══ 6. ALUR PENGISIAN TRACER STUDY ══ -->
   <section class="section-wrap" id="panduan">
     <div class="container">
-      <div class="section-kicker">Petunjuk Teknis</div>
-      <h2 class="section-heading">Alur Pengisian Kuesioner Tracer Study</h2>
-      <p class="section-desc">
+      <div class="section-kicker reveal reveal-fade">Petunjuk Teknis</div>
+      <h2 class="section-heading reveal">Alur Pengisian Kuesioner Tracer Study</h2>
+      <p class="section-desc reveal">
         Proses pengisian instrumen survei membutuhkan estimasi waktu 5&ndash;10 menit. Ikuti empat tahapan verifikasi berikut ini:
       </p>
 
@@ -1100,9 +1233,9 @@ $tracerPct = $alumniCount > 0 ? round(($tracerCount / $alumniCount) * 100) : 0;
   <!-- ══ 7. BERITA & PENGUMUMAN KAMPUS ══ -->
   <section class="section-wrap" id="berita">
     <div class="container">
-      <div class="section-kicker">Warta Almamater</div>
-      <h2 class="section-heading">Berita &amp; Informasi Terkini</h2>
-      <p class="section-desc">Publikasi resmi seputar agenda akademik, rekrutmen mitra, dan kegiatan ikatan alumni.</p>
+      <div class="section-kicker reveal reveal-fade">Warta Almamater</div>
+      <h2 class="section-heading reveal">Berita &amp; Informasi Terkini</h2>
+      <p class="section-desc reveal">Publikasi resmi seputar agenda akademik, rekrutmen mitra, dan kegiatan ikatan alumni.</p>
 
       <?php if (empty($newsList)): ?>
         <div class="p-4 bg-white border rounded text-center text-muted">
@@ -1150,7 +1283,7 @@ $tracerPct = $alumniCount > 0 ? round(($tracerCount / $alumniCount) * 100) : 0;
     <div class="container">
       <div class="row g-4 align-items-center">
         
-        <div class="col-lg-6">
+        <div class="col-lg-6 reveal reveal-left">
           <div class="section-kicker">Layanan Kampus</div>
           <h2 class="section-heading mb-2">Sekretariat Tracer Study &amp; Karir Alumni</h2>
           <p class="text-muted mb-4" style="font-size:13.5px;">
@@ -1222,6 +1355,9 @@ $tracerPct = $alumniCount > 0 ? round(($tracerCount / $alumniCount) * 100) : 0;
           <div style="color:#64748b; font-size:11.5px;">
             &copy; <?= date('Y') ?> <?= htmlspecialchars($campusName) ?>. Hak Cipta Dilindungi Undang-Undang.
           </div>
+          <div class="mt-2" style="font-size:11.5px; color:#64748b;">
+            Developed by <a href="https://github.com/WalZetass-Kar" target="_blank" rel="noopener noreferrer" class="fw-semibold text-decoration-none" style="color:#94a3b8; transition:color 0.2s;" onmouseover="this.style.color='#38bdf8'" onmouseout="this.style.color='#94a3b8'"><i class="bi bi-github me-1"></i>WalZetass-Kar</a>
+          </div>
         </div>
       </div>
     </div>
@@ -1229,51 +1365,57 @@ $tracerPct = $alumniCount > 0 ? round(($tracerCount / $alumniCount) * 100) : 0;
 
   <!-- ══ MODAL DETAIL LOKER ══ -->
   <div class="modal fade" id="modalLoker" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content border-0 shadow">
-        <div class="modal-header border-bottom py-3 px-4">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+      <div class="modal-content border-0 shadow-lg" style="border-radius:20px;">
+        <div class="modal-header border-bottom py-3 px-4 justify-content-between align-items-center bg-white">
           <div class="d-flex align-items-center gap-3 min-w-0">
-            <div id="mLokerAvatar" class="career-company-avatar" style="width:46px; height:46px; font-size:16px;">
+            <div id="mLokerAvatar" class="career-company-avatar rounded-3 border d-flex align-items-center justify-content-center bg-light flex-shrink-0" style="width:48px; height:48px; font-size:17px; overflow:hidden;">
               <span id="mLokerInitial"></span>
-              <img id="mLokerThumb" src="" alt="Logo" style="display:none; width:100%; height:100%; object-fit:cover;">
+              <img id="mLokerThumb" src="" alt="Logo" style="display:none; width:100%; height:100%; object-fit:contain;">
             </div>
             <div class="min-w-0">
-              <h5 class="modal-title fw-bold mb-0 text-truncate" id="mLokerTitle" style="color:var(--brand-navy);font-size:16px;"></h5>
+              <h5 class="modal-title fw-bold mb-0 text-truncate text-dark" id="mLokerTitle" style="font-size:16px;"></h5>
               <div class="d-flex align-items-center gap-2 mt-0.5 flex-wrap">
-                <span class="text-secondary fw-semibold" style="font-size:12.5px;" id="mLokerCompany"></span>
-                <span class="badge-verified-partner"><i class="bi bi-patch-check-fill"></i>Mitra Terverifikasi</span>
+                <span class="text-secondary small fw-semibold" id="mLokerCompany"></span>
+                <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-0.5" style="font-size:11px;">
+                  <i class="bi bi-patch-check-fill me-1"></i>Mitra Terverifikasi
+                </span>
               </div>
             </div>
           </div>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
         </div>
-        <div class="modal-body p-4">
+        <div class="modal-body p-3 p-md-4">
           <div class="d-flex flex-wrap gap-2 mb-3 pb-3 border-bottom">
-            <span class="badge bg-light text-dark border px-2.5 py-1.5" id="mLokerType"></span>
-            <span class="badge bg-light text-dark border px-2.5 py-1.5" id="mLokerLocation"></span>
-            <span class="badge bg-light text-dark border px-2.5 py-1.5" id="mLokerSalary"></span>
-            <span class="badge bg-light text-dark border px-2.5 py-1.5" id="mLokerDeadline" style="display:none;"></span>
+            <span class="badge bg-light text-dark border px-2.5 py-1.5" style="border-radius:8px;" id="mLokerType"></span>
+            <span class="badge bg-light text-dark border px-2.5 py-1.5" style="border-radius:8px;" id="mLokerLocation"></span>
+            <span class="badge bg-light text-dark border px-2.5 py-1.5" style="border-radius:8px;" id="mLokerSalary"></span>
+            <span class="badge bg-light text-dark border px-2.5 py-1.5" style="border-radius:8px; display:none;" id="mLokerDeadline"></span>
           </div>
 
           <div class="mb-3">
-            <h6 class="fw-bold mb-1.5" style="font-size:13px;color:var(--brand-navy);">Deskripsi Pekerjaan:</h6>
-            <div class="p-3 bg-light rounded border text-secondary small" style="line-height:1.6;white-space:pre-wrap;" id="mLokerDesc"></div>
+            <h6 class="fw-bold mb-2 d-flex align-items-center gap-1.5 text-dark" style="font-size:13.5px;">
+              <i class="bi bi-card-text text-primary"></i> Deskripsi Pekerjaan:
+            </h6>
+            <div class="p-3 bg-light rounded-3 border text-secondary small" style="line-height:1.65;white-space:pre-wrap;" id="mLokerDesc"></div>
           </div>
 
           <div class="mb-3" id="mLokerReqWrap">
-            <h6 class="fw-bold mb-1.5" style="font-size:13px;color:var(--brand-navy);">Kualifikasi &amp; Persyaratan:</h6>
-            <div class="p-3 bg-light rounded border text-secondary small" style="line-height:1.6;white-space:pre-wrap;" id="mLokerReq"></div>
+            <h6 class="fw-bold mb-2 d-flex align-items-center gap-1.5 text-dark" style="font-size:13.5px;">
+              <i class="bi bi-check2-square text-success"></i> Kualifikasi &amp; Persyaratan:
+            </h6>
+            <div class="p-3 bg-light rounded-3 border text-secondary small" style="line-height:1.65;white-space:pre-wrap;" id="mLokerReq"></div>
           </div>
 
-          <div class="p-3 rounded border text-muted small" style="background:#eff6ff; border-color:#bfdbfe !important;">
+          <div class="p-3 rounded-3 border text-muted small" style="background:#eff6ff; border-color:#bfdbfe !important;">
             <i class="bi bi-info-circle-fill me-1 text-primary"></i>
             Silakan <strong>masuk ke akun alumni</strong> Anda untuk mengunggah CV dan mengirimkan berkas lamaran secara langsung ke mitra almamater ini.
           </div>
         </div>
-        <div class="modal-footer border-top py-2.5 px-4 justify-content-between">
-          <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Tutup</button>
-          <a href="login.php" class="btn-solid-navy btn-sm">
-            <i class="bi bi-send me-1"></i> Masuk untuk Melamar
+        <div class="modal-footer border-top bg-light py-2.5 px-3 px-md-4 justify-content-between">
+          <button type="button" class="btn btn-outline-secondary btn-sm px-3" data-bs-dismiss="modal">Tutup</button>
+          <a href="login.php" class="btn-solid-navy btn-sm px-3 shadow-sm">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Masuk untuk Melamar
           </a>
         </div>
       </div>
@@ -1282,19 +1424,21 @@ $tracerPct = $alumniCount > 0 ? round(($tracerCount / $alumniCount) * 100) : 0;
 
   <!-- ══ MODAL DETAIL BERITA ══ -->
   <div class="modal fade" id="modalBerita" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content border-0 shadow">
-        <div class="modal-header border-bottom py-3 px-4">
-          <h5 class="modal-title fw-bold mb-0" id="mBeritaTitle" style="color:var(--brand-navy);font-size:16px;"></h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+      <div class="modal-content border-0 shadow-lg" style="border-radius:20px;">
+        <div class="modal-header border-bottom py-3 px-4 justify-content-between align-items-center bg-white">
+          <h5 class="modal-title fw-bold mb-0 d-flex align-items-center gap-2 text-dark" id="mBeritaTitle" style="font-size:16px;">
+            <i class="bi bi-newspaper text-primary"></i> Berita Kampus
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
         </div>
-        <div class="modal-body p-4">
-          <div class="text-muted small mb-3" id="mBeritaDate"></div>
-          <img id="mBeritaImg" src="" alt="Thumbnail" class="w-100 rounded mb-3" style="max-height:280px;object-fit:cover;display:none;">
+        <div class="modal-body p-3 p-md-4">
+          <div class="text-muted small mb-3 d-flex align-items-center gap-1.5" id="mBeritaDate"></div>
+          <img id="mBeritaImg" src="" alt="Thumbnail" class="w-100 rounded-3 mb-3 shadow-sm" style="max-height:300px;object-fit:cover;display:none;">
           <div id="mBeritaBody" class="text-secondary" style="font-size:13.5px;line-height:1.7;white-space:pre-wrap;"></div>
         </div>
-        <div class="modal-footer border-top py-2 px-4">
-          <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Tutup</button>
+        <div class="modal-footer border-top bg-light py-2.5 px-4 d-flex justify-content-end">
+          <button type="button" class="btn btn-outline-secondary btn-sm px-4" data-bs-dismiss="modal">Tutup</button>
         </div>
       </div>
     </div>
@@ -1364,14 +1508,57 @@ $tracerPct = $alumniCount > 0 ? round(($tracerCount / $alumniCount) * 100) : 0;
       _modalBerita.show();
     }
 
-    // PWA Service Worker Registration
+    // Unregister legacy Service Worker to prevent caching errors
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function() {
-        navigator.serviceWorker.register('sw.js').catch(function(err) {
-          console.debug('ServiceWorker registration note:', err);
-        });
+        navigator.serviceWorker.getRegistrations().then(function(registrations) {
+          for (var reg of registrations) {
+            reg.unregister();
+          }
+        }).catch(function(err) {});
       });
     }
+
+    // ── Scroll Reveal (IntersectionObserver) ──────────────────
+    (function () {
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      document.querySelectorAll('.reveal').forEach(function (el) {
+        observer.observe(el);
+      });
+    })();
+
+    // ── Navbar shadow on scroll ───────────────────────────────
+    (function () {
+      const navbar = document.querySelector('.main-navbar');
+      if (!navbar) return;
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 8) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      }, { passive: true });
+    })();
+
+    // ── Smooth scroll for anchor links ────────────────────────
+    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+      anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        const offset = 64; // tinggi navbar
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      });
+    });
   </script>
 </body>
 </html>

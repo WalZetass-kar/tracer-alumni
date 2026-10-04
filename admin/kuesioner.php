@@ -7,8 +7,10 @@ require_once 'check_auth.php';
 require_once '../config/Database.php';
 require_once '../models/QuestionnaireModel.php';
 
+use Config\Database;
 use Models\QuestionnaireModel;
 
+$db = Database::getConnection();
 $questionnaireModel = new QuestionnaireModel();
 
 // Handle Create / Update Question POST Requests
@@ -328,36 +330,37 @@ include 'includes/header.php';
 <!-- Add / Edit Modal (Bootstrap) -->
 <div class="modal fade" id="question-modal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content border-0 shadow-lg" style="border-radius:16px;">
-      <form method="POST">
-        <?= getCsrfTokenInput() ?>
-        <div class="modal-header border-0 pb-0 justify-content-between">
-          <h5 class="modal-title fw-bold text-admin-primary" id="modal-title">Tambah Pertanyaan</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    <form method="POST" class="modal-content border-0 shadow-lg" style="border-radius:20px;">
+      <?= getCsrfTokenInput() ?>
+      <div class="modal-header border-bottom py-3 px-4 justify-content-between align-items-center bg-white flex-shrink-0">
+        <h5 class="modal-title fw-bold text-dark mb-0 d-flex align-items-center gap-2" style="font-size:15px;">
+          <i class="bi bi-question-circle-fill text-primary"></i>
+          <span id="modal-title">Tambah Pertanyaan</span>
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body p-4">
+        <input type="hidden" name="action" id="form-action" value="create">
+        <input type="hidden" name="id" id="question-id">
+        
+        <div class="mb-3">
+          <label class="form-label fw-semibold small text-muted">Teks Pertanyaan</label>
+          <input type="text" name="question_text" id="question-text" required placeholder="Tuliskan pertanyaan baru..." class="form-control" style="border-radius:10px;">
         </div>
-        <div class="modal-body p-4">
-          <input type="hidden" name="action" id="form-action" value="create">
-          <input type="hidden" name="id" id="question-id">
-          
-          <div class="mb-3">
-            <label class="form-label fw-semibold small text-muted">Teks Pertanyaan</label>
-            <input type="text" name="question_text" id="question-text" required placeholder="Tuliskan pertanyaan baru..." class="form-control">
-          </div>
 
-          <div class="mb-3">
-            <label class="form-label fw-semibold small text-muted">Tipe Jawaban</label>
-            <select name="type" id="question-type" class="form-select">
-              <option value="rating">Penilaian Skala Bintang (1 - 5)</option>
-              <option value="text">Jawaban Teks Bebas</option>
-            </select>
-          </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold small text-muted">Tipe Jawaban</label>
+          <select name="type" id="question-type" class="form-select" style="border-radius:10px;">
+            <option value="rating">Penilaian Skala Bintang (1 - 5)</option>
+            <option value="text">Jawaban Teks Bebas</option>
+          </select>
         </div>
-        <div class="modal-footer border-0">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-          <button type="submit" class="btn btn-primary px-4">Simpan</button>
-        </div>
-      </form>
-    </div>
+      </div>
+      <div class="modal-footer border-top bg-light py-2.5 px-4 d-flex justify-content-end gap-2 flex-shrink-0">
+        <button type="button" class="btn btn-outline-secondary btn-sm px-3" data-bs-dismiss="modal" style="border-radius:10px;">Batal</button>
+        <button type="submit" class="btn btn-primary btn-sm px-3 shadow-sm" style="border-radius:10px; background:#0f2460; border-color:#0f2460;"><i class="bi bi-save me-1"></i>Simpan Pertanyaan</button>
+      </div>
+    </form>
   </div>
 </div>
 
@@ -388,7 +391,15 @@ function editQuestion(q) {
 }
 
 function deleteQuestion(id, text) {
-  if (confirm(`Apakah Anda yakin ingin menghapus pertanyaan "${text}"?\nSemua respon jawaban alumni terkait pertanyaan ini juga akan terhapus secara permanen.`)) {
+  appConfirm({
+    title: 'Hapus Pertanyaan Kuesioner',
+    message: `Apakah Anda yakin ingin menghapus pertanyaan "${text}"? Semua respon jawaban alumni terkait pertanyaan ini juga akan terhapus secara permanen.`,
+    icon: 'bi-trash3-fill',
+    type: 'danger',
+    confirmText: 'Ya, Hapus Pertanyaan',
+    confirmBtnClass: 'btn-danger'
+  }).then(confirmed => {
+    if (!confirmed) return;
     const form = document.createElement('form');
     form.method = 'POST';
     form.action = 'kuesioner.php';
@@ -413,7 +424,7 @@ function deleteQuestion(id, text) {
     
     document.body.appendChild(form);
     form.submit();
-  }
+  });
 }
 
 // ── Tracer Study Detail Modal Viewer ────────────────────────
@@ -502,13 +513,15 @@ function showTracerDetail(tr) {
 <!-- Tracer Study Detail Modal -->
 <div class="modal fade" id="tracer-detail-modal" tabindex="-1" aria-labelledby="tracerDetailModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
-    <div class="modal-content border-0 shadow-lg" style="border-radius:18px;">
-      <div class="modal-header bg-light border-0 py-3 px-4">
+    <div class="modal-content border-0 shadow-lg" style="border-radius:20px;">
+      <div class="modal-header border-bottom py-3 px-4 justify-content-between align-items-center bg-white">
         <div>
-          <h5 class="modal-title fw-bold text-admin-primary mb-0" id="td-alumni-name">Detail Tracer Study Alumni</h5>
+          <h5 class="modal-title fw-bold text-dark mb-0 d-flex align-items-center gap-2" id="td-alumni-name" style="font-size:16px;">
+            <i class="bi bi-file-earmark-text-fill text-primary"></i> Detail Tracer Study Alumni
+          </h5>
           <span class="text-muted small" id="td-alumni-meta"></span>
         </div>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
       </div>
 
       <div class="modal-body p-4" style="font-size: 13px;">
@@ -609,8 +622,8 @@ function showTracerDetail(tr) {
 
       </div>
 
-      <div class="modal-footer border-0">
-        <button type="button" class="btn btn-secondary px-4 rounded-pill" data-bs-dismiss="modal">Tutup</button>
+      <div class="modal-footer border-top bg-light py-2.5 px-4 d-flex justify-content-end">
+        <button type="button" class="btn btn-outline-secondary btn-sm px-4" data-bs-dismiss="modal" style="border-radius:8px;">Tutup</button>
       </div>
     </div>
   </div>

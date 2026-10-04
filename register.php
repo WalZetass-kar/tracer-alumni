@@ -597,28 +597,68 @@ $campusLogo    = getSetting('campus_logo',        'assets/logo_univ.png');
     }
 
     @media (max-width: 576px) {
+      body {
+        padding: 20px 12px;
+      }
       .setup-card {
-        padding: 24px 18px 20px;
+        padding: 22px 16px 20px;
+        min-height: auto;
       }
       .two-col {
         grid-template-columns: 1fr;
         gap: 12px;
       }
       .stepper-nav {
-        padding: 0;
-      }
-      .step-label {
-        font-size: 10px;
+        padding: 0 4px;
+        margin-bottom: 34px;
       }
       .step-circle {
-        width: 28px;
-        height: 28px;
-        font-size: 11px;
+        width: 30px;
+        height: 30px;
+        font-size: 11.5px;
       }
       .stepper-track {
-        top: 13px;
+        top: 14px;
         left: 20px;
         right: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 16px 8px;
+      }
+      .setup-card {
+        padding: 18px 12px 18px;
+        border-radius: 12px;
+      }
+      .brand-top-bar {
+        margin-bottom: 14px;
+      }
+      /* Prevent stepper label collisions on narrow screens */
+      .step-node:not(.active) .step-label {
+        display: none;
+      }
+      .step-node.active .step-label {
+        position: absolute;
+        top: 34px;
+        font-size: 10.5px;
+        font-weight: 700;
+        white-space: nowrap;
+        text-align: center;
+      }
+      /* Prevent iOS zoom */
+      .form-control, .form-select {
+        font-size: 16px !important;
+      }
+      .btn-stepper-next, .btn-stepper-back {
+        min-height: 44px;
+      }
+      .status-option-card {
+        padding: 10px 6px;
+      }
+      .status-option-card span {
+        font-size: 11.5px;
       }
     }
   </style>
@@ -961,7 +1001,7 @@ $campusLogo    = getSetting('campus_logo',        'assets/logo_univ.png');
         </div>
 
         <div class="avatar-dropzone" id="avatar-dropzone" onclick="document.getElementById('reg-avatar').click()">
-          <img id="avatar-preview" src="https://ui-avatars.com/api/?name=Alumni&background=0f2460&color=fff&size=128" alt="Preview Foto" class="avatar-preview-box">
+          <img id="avatar-preview" src="assets/default_avatar.svg" alt="Preview Foto" class="avatar-preview-box">
           <div class="dropzone-text" id="dropzone-text">
             <div class="fw-bold" style="font-size:13.5px; color:var(--brand-navy);">
               <i class="bi bi-cloud-arrow-up me-1"></i> Tarik & Letakkan Foto Di Sini
@@ -1422,7 +1462,7 @@ $campusLogo    = getSetting('campus_logo',        'assets/logo_univ.png');
 
     function removeAvatar() {
       document.getElementById('reg-avatar').value = '';
-      document.getElementById('avatar-preview').src = 'https://ui-avatars.com/api/?name=Alumni&background=0f2460&color=fff&size=128';
+      document.getElementById('avatar-preview').src = 'assets/default_avatar.svg';
       document.getElementById('btn-remove-avatar-wrap').classList.add('d-none');
       document.getElementById('dropzone-text').classList.remove('d-none');
     }

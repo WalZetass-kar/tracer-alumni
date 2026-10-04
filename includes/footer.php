@@ -1,126 +1,176 @@
+      <!-- Footer Claim -->
+      <footer class="mt-5 pt-3 border-top d-flex flex-wrap justify-content-between align-items-center gap-2 text-muted" style="font-size: 11.5px;">
+        <div>&copy; <?= date('Y') ?> Tracer Study Alumni. Hak Cipta Dilindungi.</div>
+        <div>
+          Developed by <a href="https://github.com/WalZetass-Kar" target="_blank" rel="noopener noreferrer" class="text-decoration-none fw-semibold text-secondary"><i class="bi bi-github me-1"></i>WalZetass-Kar</a>
+        </div>
+      </footer>
     </div><!-- end p-4 -->
   </div><!-- end main-content -->
 
-  <!-- Search Modal (Bootstrap) -->
-  <div class="modal fade" id="search-modal" tabindex="-1">
+  <!-- Search Modal (Modern Spotlight Layout) -->
+  <div class="modal fade" id="search-modal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
-      <div class="modal-content border-0 shadow-lg" style="border-radius:16px;overflow:hidden;">
-        <div class="modal-header border-0 pb-0">
-          <div class="d-flex align-items-center gap-2 flex-grow-1">
-            <i class="bi bi-search text-muted"></i>
-            <input id="search-input" type="text" class="form-control border-0 shadow-none fs-5" placeholder="Cari berita, lowongan...">
-          </div>
-          <button type="button" id="search-close" class="btn-close" data-bs-dismiss="modal"></button>
+      <div class="modal-content border-0 shadow-lg">
+        <div class="p-3 border-bottom d-flex align-items-center gap-2 bg-white">
+          <i class="bi bi-search text-muted fs-5 ms-2"></i>
+          <input id="search-input" type="text" class="form-control border-0 shadow-none px-2 py-1 fs-6" placeholder="Ketik kata kunci (berita, lowongan, posisi, alumni)..." autocomplete="off">
+          <kbd class="bg-light text-muted border px-2 py-1 rounded small d-none d-sm-inline" style="font-size:11px;">ESC</kbd>
+          <button type="button" id="search-close" class="btn-close ms-2" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body" id="search-results">
-          <p class="text-muted text-center">Mulai ketik untuk mencari...</p>
+        <div class="modal-body p-3 p-md-4" id="search-results" style="max-height: 400px; overflow-y: auto;">
+          <div class="text-center py-4 text-muted">
+            <i class="bi bi-search fs-2 d-block mb-2 text-muted opacity-50"></i>
+            <p class="mb-0 small">Ketik minimal 2 karakter untuk mulai mencari informasi.</p>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Job Detail Modal (Bootstrap Premium Layout with Upload) -->
+  <!-- Job Detail Modal (Clean Institutional Layout) -->
   <div class="modal fade" id="job-modal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-      <div class="modal-content border-0 shadow-lg" style="border-radius:20px;overflow:hidden;">
-        <div id="job-modal-header" style="background:linear-gradient(135deg,var(--theme-primary),var(--theme-accent));padding:0;position:relative;">
-          <img id="job-modal-thumb" src="" alt="" style="width:100%;height:180px;object-fit:cover;display:none;">
-          <div id="job-modal-thumb-placeholder" style="width:100%;height:130px;display:flex;align-items:center;justify-content:center;">
-            <i class="bi bi-briefcase-fill text-white" style="font-size:48px;opacity:0.6;"></i>
-          </div>
-          <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3" onclick="closeJobModal()"></button>
-        </div>
-        <div class="modal-body p-4">
-          <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
-            <div>
-              <h4 class="fw-bold mb-1" id="job-modal-title" style="color:#1e3a8a;"></h4>
-              <p class="text-muted mb-0 fw-semibold" id="job-modal-company"></p>
+      <div class="modal-content border-0 shadow-lg">
+        <!-- Clean Institutional Header -->
+        <div class="modal-header border-bottom py-3 px-4 justify-content-between align-items-center bg-white">
+          <div class="d-flex align-items-center gap-3 min-w-0">
+            <div id="job-modal-avatar-box" class="rounded-3 border d-flex align-items-center justify-content-center bg-light flex-shrink-0" style="width:48px;height:48px;overflow:hidden;">
+              <img id="job-modal-thumb" src="" alt="" style="width:100%;height:100%;object-fit:contain;display:none;">
+              <div id="job-modal-thumb-placeholder" class="text-primary fw-bold fs-5">
+                <i class="bi bi-briefcase-fill"></i>
+              </div>
             </div>
-            <span id="job-modal-type-badge" class="badge rounded-pill px-3 py-2 fw-semibold fs-6"></span>
+            <div class="min-w-0">
+              <h5 class="modal-title fw-bold mb-0 text-truncate text-dark" id="job-modal-title" style="font-size:16px;"></h5>
+              <div class="d-flex align-items-center gap-2 mt-0.5 flex-wrap">
+                <span class="text-secondary small fw-semibold" id="job-modal-company"></span>
+                <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-0.5" style="font-size:11px;">
+                  <i class="bi bi-patch-check-fill me-1"></i>Mitra Terverifikasi
+                </span>
+              </div>
+            </div>
           </div>
-
+          <div class="d-flex align-items-center gap-2">
+            <span id="job-modal-type-badge" class="badge rounded-pill px-2.5 py-1 fw-semibold d-none d-sm-inline" style="font-size:12px;"></span>
+            <button type="button" class="btn-close" onclick="closeJobModal()" aria-label="Close"></button>
+          </div>
+        </div>
+        
+        <div class="modal-body p-3 p-md-4">
+          <!-- Meta badges (Location, Salary, Deadline) -->
           <div class="d-flex flex-wrap gap-2 mb-3" id="job-modal-meta"></div>
 
           <div id="job-modal-deadline-wrap" class="mb-3 d-none">
-            <div class="alert alert-warning py-2 px-3 mb-0" style="font-size:13px;">
-              <i class="bi bi-calendar-event me-2"></i>Deadline: <strong id="job-modal-deadline"></strong>
+            <div class="alert alert-warning py-2 px-3 mb-0 d-flex align-items-center gap-2" style="font-size:13px; border-radius:10px;">
+              <i class="bi bi-clock-history text-warning fs-5"></i>
+              <div>Batas Akhir Pendaftaran: <strong id="job-modal-deadline"></strong></div>
             </div>
           </div>
 
-          <!-- Deskripsi -->
+          <!-- Deskripsi Pekerjaan -->
           <div class="mb-4">
-            <h6 class="fw-bold mb-2" style="color:#1e3a8a;"><i class="bi bi-file-text me-2"></i>Deskripsi Pekerjaan</h6>
-            <div id="job-modal-description" class="text-muted" style="font-size:14px;white-space:pre-wrap;line-height:1.7;"></div>
+            <h6 class="fw-bold mb-2 d-flex align-items-center gap-2 text-dark" style="font-size:14px;">
+              <i class="bi bi-card-text text-primary"></i>Deskripsi Pekerjaan
+            </h6>
+            <div id="job-modal-description" class="p-3 bg-light rounded-3 text-secondary" style="font-size:13px;white-space:pre-wrap;line-height:1.65;"></div>
           </div>
 
-          <!-- Syarat -->
+          <!-- Kualifikasi / Syarat -->
           <div id="job-modal-req-section" class="mb-4 d-none">
-            <h6 class="fw-bold mb-2" style="color:#1e3a8a;"><i class="bi bi-check2-circle me-2"></i>Syarat & Kualifikasi</h6>
-            <div id="job-modal-req" class="text-muted" style="font-size:14px;white-space:pre-wrap;line-height:1.7;"></div>
+            <h6 class="fw-bold mb-2 d-flex align-items-center gap-2 text-dark" style="font-size:14px;">
+              <i class="bi bi-check2-circle text-success"></i>Syarat &amp; Kualifikasi
+            </h6>
+            <div id="job-modal-req" class="p-3 bg-light rounded-3 text-secondary" style="font-size:13px;white-space:pre-wrap;line-height:1.65;"></div>
           </div>
 
-          <!-- Application Section -->
-          <hr class="my-4" style="border-color:#e5e7eb;">
-          <div id="job-modal-apply-section">
+          <!-- Application Form Area -->
+          <div id="job-modal-apply-section" class="pt-3 border-top">
             <!-- If already applied -->
-            <div id="job-modal-applied-alert" class="alert alert-success d-flex align-items-center gap-2 d-none">
-              <i class="bi bi-check-circle-fill fs-5"></i>
+            <div id="job-modal-applied-alert" class="alert alert-success d-flex align-items-center gap-2.5 d-none rounded-3 mb-3">
+              <i class="bi bi-check-circle-fill fs-4 text-success"></i>
               <div>
-                Berkas lamaran Anda sudah dikirim pada <span id="job-modal-applied-date"></span>.<br>
-                Status Lamaran: <span class="badge" id="job-modal-applied-status" style="font-size: 11px;"></span>
+                Berkas lamaran Anda sudah dikirim pada <strong id="job-modal-applied-date"></strong>.<br>
+                Status Lamaran Saat Ini: <span class="badge ms-1" id="job-modal-applied-status" style="font-size: 11.5px;"></span>
               </div>
             </div>
 
             <!-- Form to apply -->
-            <form id="job-modal-apply-form" onsubmit="submitJobApplication(event)" method="POST" enctype="multipart/form-data">
+            <form id="job-modal-apply-form" onsubmit="submitJobApplication(event)" method="POST" enctype="multipart/form-data" class="bg-light p-3 p-md-4 rounded-3 border">
               <input type="hidden" name="job_id" id="job-modal-apply-job-id">
               
-              <h6 class="fw-bold mb-3" style="color:#1e3a8a;"><i class="bi bi-send-check me-2"></i>Kirim Berkas Lamaran (CV & Resume)</h6>
+              <h6 class="fw-bold mb-3 d-flex align-items-center gap-2 text-dark" style="font-size:14px;">
+                <i class="bi bi-file-earmark-arrow-up-fill text-primary"></i>Kirim Berkas Lamaran (CV &amp; Dokumen)
+              </h6>
               
               <div class="mb-3">
                 <label for="job-modal-cv-file" class="form-label fw-semibold small text-muted">Upload CV / Resume <span class="text-danger">*</span></label>
                 <input type="file" class="form-control" id="job-modal-cv-file" name="cv_file" accept=".pdf,.doc,.docx,.zip" required>
-                <div class="form-text" style="font-size:11px;">Format yang didukung: PDF, Word (DOC/DOCX), atau ZIP. Maksimal 10MB.</div>
+                <div class="form-text mt-1 text-muted" style="font-size:11px;">Format: PDF, Word (DOC/DOCX), atau ZIP. Ukuran maksimal 10MB.</div>
               </div>
               
               <div class="mb-3">
-                <label for="job-modal-cover-letter" class="form-label fw-semibold small text-muted">Surat Lamaran / Catatan Tambahan (Opsional)</label>
-                <textarea class="form-control" id="job-modal-cover-letter" name="cover_letter" rows="3" placeholder="Tulis pengantar singkat tentang diri Anda atau pesan untuk HRD..."></textarea>
+                <label for="job-modal-cover-letter" class="form-label fw-semibold small text-muted">Surat Pengantar / Catatan Tambahan (Opsional)</label>
+                <textarea class="form-control" id="job-modal-cover-letter" name="cover_letter" rows="3" placeholder="Tulis pengantar singkat tentang diri Anda, keahlian utama, atau pesan untuk HRD..."></textarea>
               </div>
               
               <div id="job-modal-apply-alert-container"></div>
               
-              <button type="submit" id="job-modal-apply-submit-btn" class="btn btn-primary w-100 py-2 d-flex align-items-center justify-content-center gap-2" style="border-radius:10px;">
-                <i class="bi bi-send-fill"></i> Kirim Berkas Sekarang
+              <button type="submit" id="job-modal-apply-submit-btn" class="btn btn-primary w-100 py-2 d-flex align-items-center justify-content-center gap-2 shadow-sm" style="border-radius:8px; background:#0f2460; border-color:#0f2460;">
+                <i class="bi bi-send-fill"></i> Kirim Berkas Lamaran Sekarang
               </button>
             </form>
           </div>
         </div>
 
-        <div class="modal-footer border-0 pt-0 pb-4 px-4 gap-2 d-flex flex-wrap">
-          <button type="button" class="btn btn-outline-secondary" onclick="closeJobModal()">Tutup</button>
-          <a id="job-modal-apply-btn" href="#" target="_blank" class="btn btn-success px-4 d-none">
-            <i class="bi bi-send-fill me-2"></i>Lamar Sekarang
+        <div class="modal-footer border-top bg-light py-2.5 px-3 px-md-4 gap-2 d-flex flex-wrap justify-content-between">
+          <button type="button" class="btn btn-outline-secondary btn-sm px-3" onclick="closeJobModal()" style="border-radius:8px;">Tutup</button>
+          <a id="job-modal-apply-btn" href="#" target="_blank" class="btn btn-success btn-sm px-3 d-none" style="border-radius:8px;">
+            <i class="bi bi-box-arrow-up-right me-1.5"></i>Lamar di Website Mitra
           </a>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Logout Modal (Bootstrap) -->
-  <div class="modal fade" id="logout-modal" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content border-0 shadow-lg text-center p-4" style="border-radius:16px;">
-        <div class="mb-3"><div class="rounded-circle bg-danger bg-opacity-10 d-inline-flex align-items-center justify-content-center" style="width:64px;height:64px;"><i class="bi bi-box-arrow-right text-danger fs-2"></i></div></div>
-        <h5 class="fw-bold">Konfirmasi Logout</h5>
-        <p class="text-muted">Apakah Anda yakin ingin keluar dari sistem?</p>
-        <div class="d-flex gap-2 justify-content-center">
-          <button onclick="cancelLogout()" class="btn btn-secondary px-4">Batal</button>
-          <button onclick="confirmLogout()" class="btn btn-danger px-4">Ya, Logout</button>
+  <!-- Logout Modal (Refined Confirmation) -->
+  <div class="modal fade app-confirm-dialog" id="logout-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="app-confirm-icon-wrap danger mx-auto">
+          <i class="bi bi-box-arrow-right"></i>
+        </div>
+        <h5 class="app-confirm-title">Keluar dari Sesi?</h5>
+        <p class="app-confirm-text">Anda akan keluar dari akun alumni ini. Pastikan seluruh perubahan data telah tersimpan.</p>
+        <div class="app-confirm-actions">
+          <button type="button" onclick="cancelLogout()" class="btn btn-outline-secondary">Batal</button>
+          <button type="button" onclick="confirmLogout()" class="btn btn-danger">
+            <i class="bi bi-box-arrow-right me-1"></i>Ya, Keluar
+          </button>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- Universal Confirmation Dialog Modal -->
+  <div class="modal fade app-confirm-dialog" id="app-confirm-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
+      <div class="modal-content border-0 shadow-lg">
+        <div id="app-confirm-icon-wrap" class="app-confirm-icon-wrap warning mx-auto">
+          <i id="app-confirm-icon" class="bi bi-exclamation-triangle-fill"></i>
+        </div>
+        <h5 class="app-confirm-title" id="app-confirm-title">Konfirmasi Tindakan</h5>
+        <p class="app-confirm-text" id="app-confirm-text">Apakah Anda yakin ingin melanjutkan tindakan ini?</p>
+        <div class="app-confirm-actions">
+          <button type="button" class="btn btn-outline-secondary" id="app-confirm-cancel-btn">Batal</button>
+          <button type="button" class="btn btn-danger" id="app-confirm-submit-btn">Ya, Lanjutkan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Floating Toast Container -->
+  <div id="app-toast-container"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script>
@@ -142,10 +192,116 @@
     const jobsData = <?= json_encode(array_values($allJobs)) ?>;
     const _appliedJobsMap = <?= json_encode($appliedJobsMap) ?>;
 
-    // Bootstrap modal instances
-    const bsSearchModal = new bootstrap.Modal(document.getElementById('search-modal'));
-    const bsJobModal = new bootstrap.Modal(document.getElementById('job-modal'));
-    const bsLogoutModal = new bootstrap.Modal(document.getElementById('logout-modal'));
+    // Bootstrap modal instances (safe lazy-getters)
+    function getBsModal(id) {
+      const el = document.getElementById(id);
+      return el && window.bootstrap ? bootstrap.Modal.getOrCreateInstance(el) : null;
+    }
+    const bsSearchModal = {
+      show: () => getBsModal('search-modal')?.show(),
+      hide: () => getBsModal('search-modal')?.hide()
+    };
+    const bsJobModal = {
+      show: () => getBsModal('job-modal')?.show(),
+      hide: () => getBsModal('job-modal')?.hide()
+    };
+    const bsLogoutModal = {
+      show: () => getBsModal('logout-modal')?.show(),
+      hide: () => getBsModal('logout-modal')?.hide()
+    };
+
+    // Universal App Confirmation Modal Helper
+    window.appConfirm = function({
+      title = 'Konfirmasi Tindakan',
+      message = 'Apakah Anda yakin ingin melanjutkan tindakan ini?',
+      icon = 'bi-exclamation-triangle-fill',
+      type = 'warning',
+      confirmText = 'Ya, Lanjutkan',
+      cancelText = 'Batal',
+      confirmBtnClass = 'btn-danger'
+    } = {}) {
+      return new Promise((resolve) => {
+        const modalEl = document.getElementById('app-confirm-modal');
+        if (!modalEl) { resolve(window.confirm(message)); return; }
+
+        const iconWrap = document.getElementById('app-confirm-icon-wrap');
+        const iconEl = document.getElementById('app-confirm-icon');
+        const titleEl = document.getElementById('app-confirm-title');
+        const textEl = document.getElementById('app-confirm-text');
+        const cancelBtn = document.getElementById('app-confirm-cancel-btn');
+        const submitBtn = document.getElementById('app-confirm-submit-btn');
+
+        iconWrap.className = 'app-confirm-icon-wrap ' + type + ' mx-auto';
+        iconEl.className = 'bi ' + icon;
+        titleEl.textContent = title;
+        textEl.textContent = message;
+        cancelBtn.textContent = cancelText;
+        submitBtn.textContent = confirmText;
+        submitBtn.className = 'btn ' + confirmBtnClass;
+
+        const bsModal = bootstrap.Modal.getOrCreateInstance(modalEl);
+        let settled = false;
+
+        const onConfirm = () => {
+          settled = true;
+          bsModal.hide();
+          resolve(true);
+        };
+        const onCancel = () => {
+          if (!settled) {
+            settled = true;
+            resolve(false);
+          }
+        };
+
+        submitBtn.onclick = onConfirm;
+        cancelBtn.onclick = () => { bsModal.hide(); onCancel(); };
+        modalEl.addEventListener('hidden.bs.modal', onCancel, { once: true });
+
+        bsModal.show();
+      });
+    };
+
+    // Modern Floating Toast Notification System
+    window.showAppToast = window.showToast = function(message, type = 'info', duration = 3500) {
+      let container = document.getElementById('app-toast-container');
+      if (!container) {
+        container = document.createElement('div');
+        container.id = 'app-toast-container';
+        document.body.appendChild(container);
+      }
+
+      const iconMap = {
+        success: 'bi-check-circle-fill',
+        error: 'bi-x-circle-fill',
+        danger: 'bi-x-circle-fill',
+        warning: 'bi-exclamation-triangle-fill',
+        info: 'bi-info-circle-fill'
+      };
+      const tType = (type === 'danger' || type === 'error') ? 'error' : type;
+      const icon = iconMap[type] || 'bi-info-circle-fill';
+
+      const toast = document.createElement('div');
+      toast.className = `app-toast app-toast-${tType}`;
+      toast.innerHTML = `
+        <div class="app-toast-icon"><i class="bi ${icon}"></i></div>
+        <div class="app-toast-msg">${message}</div>
+        <button type="button" class="app-toast-close" aria-label="Close"><i class="bi bi-x"></i></button>
+      `;
+
+      container.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.add('show'));
+
+      let timer = setTimeout(() => dismiss(), duration);
+
+      function dismiss() {
+        clearTimeout(timer);
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 350);
+      }
+
+      toast.querySelector('.app-toast-close').onclick = dismiss;
+    };
 
     // ── Realtime Greeting ──────────────────────────────────────
     function updateGreeting() {
@@ -181,11 +337,16 @@
     // Unified Sidebar Toggle (Mobile Offcanvas & Desktop Collapse)
     const sidebarToggleBtn = document.getElementById('sidebar-toggle-btn');
     if (sidebarToggleBtn) {
-      if (window.innerWidth >= 992 && localStorage.getItem('alumni-sidebar-collapsed') === 'true') {
-        document.body.classList.add('sidebar-collapsed');
+      if (window.innerWidth >= 992) {
+        try {
+          if (localStorage.getItem('alumni-sidebar-collapsed') === 'true') {
+            document.body.classList.add('sidebar-collapsed');
+          }
+        } catch(e) {}
       }
-      sidebarToggleBtn.addEventListener('click', () => {
+      sidebarToggleBtn.addEventListener('click', (e) => {
         if (window.innerWidth < 992) {
+          e.preventDefault();
           // Mobile / Tablet: Buka / Tutup drawer Offcanvas
           const mobileDrawerEl = document.getElementById('mobileSidebar');
           if (mobileDrawerEl && typeof bootstrap !== 'undefined') {
@@ -195,8 +356,10 @@
         } else {
           // Desktop: Collapse / Expand sidebar samping
           document.body.classList.toggle('sidebar-collapsed');
-          const isCollapsed = document.body.classList.contains('sidebar-collapsed');
-          localStorage.setItem('alumni-sidebar-collapsed', isCollapsed);
+          try {
+            const isCollapsed = document.body.classList.contains('sidebar-collapsed');
+            localStorage.setItem('alumni-sidebar-collapsed', isCollapsed);
+          } catch(e) {}
         }
       });
     }
@@ -449,12 +612,18 @@
 
     function openNotif() {
       notifDropdown.classList.remove('d-none');
-      if (notifBackdrop) notifBackdrop.style.display = 'block';
+      if (notifBackdrop) {
+        notifBackdrop.classList.add('active');
+        notifBackdrop.style.display = 'block';
+      }
       loadNotifications();
     }
     function closeNotif() {
       notifDropdown.classList.add('d-none');
-      if (notifBackdrop) notifBackdrop.style.display = 'none';
+      if (notifBackdrop) {
+        notifBackdrop.classList.remove('active');
+        notifBackdrop.style.display = 'none';
+      }
     }
 
     if (notifBtn) {
@@ -1596,44 +1765,66 @@
 
     // ── Delete thread ──────────────────────────────────────────
     function deleteThread(id) {
-      if (!confirm('Apakah Anda yakin ingin menghapus topik diskusi ini? Semua percakapan di dalamnya akan ikut terhapus.')) return;
-      const fd = new FormData();
-      fd.append('id', id);
-      fd.append('csrf_token', '<?= $_SESSION['csrf_token'] ?? '' ?>');
+      appConfirm({
+        title: 'Hapus Topik Diskusi',
+        message: 'Apakah Anda yakin ingin menghapus topik diskusi ini? Seluruh percakapan di dalamnya akan terhapus secara permanen.',
+        icon: 'bi-trash3-fill',
+        type: 'danger',
+        confirmText: 'Ya, Hapus Topik',
+        confirmBtnClass: 'btn-danger'
+      }).then(confirmed => {
+        if (!confirmed) return;
+        const fd = new FormData();
+        fd.append('id', id);
+        fd.append('csrf_token', '<?= $_SESSION['csrf_token'] ?? '' ?>');
 
-      fetch('api/forum.php?action=delete_thread', {method:'POST', body:fd})
-        .then(r => r.json())
-        .then(data => {
-          if (data.success) { 
-            backToForumList(); 
-            loadForumThreads(forumCurrentPage); 
-          } else {
-            alert(data.message || 'Gagal menghapus topik diskusi.');
-          }
-        });
+        fetch('api/forum.php?action=delete_thread', {method:'POST', body:fd})
+          .then(r => r.json())
+          .then(data => {
+            if (data.success) { 
+              showAppToast('Topik diskusi berhasil dihapus.', 'success');
+              backToForumList(); 
+              loadForumThreads(forumCurrentPage); 
+            } else {
+              showAppToast(data.message || 'Gagal menghapus topik diskusi.', 'error');
+            }
+          })
+          .catch(() => showAppToast('Terjadi kesalahan jaringan.', 'error'));
+      });
     }
 
     // ── Delete reply ───────────────────────────────────────────
     function deleteReply(id) {
-      if (!confirm('Apakah Anda yakin ingin menghapus pesan ini?')) return;
-      const fd = new FormData();
-      fd.append('id', id);
-      fd.append('csrf_token', '<?= $_SESSION['csrf_token'] ?? '' ?>');
+      appConfirm({
+        title: 'Hapus Pesan',
+        message: 'Apakah Anda yakin ingin menghapus pesan ini dari ruang diskusi?',
+        icon: 'bi-trash3-fill',
+        type: 'danger',
+        confirmText: 'Ya, Hapus',
+        confirmBtnClass: 'btn-danger'
+      }).then(confirmed => {
+        if (!confirmed) return;
+        const fd = new FormData();
+        fd.append('id', id);
+        fd.append('csrf_token', '<?= $_SESSION['csrf_token'] ?? '' ?>');
 
-      fetch('api/forum.php?action=delete_reply', {method:'POST', body:fd})
-        .then(r => r.json())
-        .then(data => {
-          if (data.success) { 
-            document.getElementById(`reply-${id}`)?.remove();
-            const countBadge = document.getElementById('chat-message-count-badge');
-            if (countBadge) {
-              const cur = Math.max(0, (parseInt(countBadge.textContent) || 1) - 1);
-              countBadge.textContent = cur;
+        fetch('api/forum.php?action=delete_reply', {method:'POST', body:fd})
+          .then(r => r.json())
+          .then(data => {
+            if (data.success) { 
+              showAppToast('Pesan berhasil dihapus.', 'success');
+              document.getElementById(`reply-${id}`)?.remove();
+              const countBadge = document.getElementById('chat-message-count-badge');
+              if (countBadge) {
+                const cur = Math.max(0, (parseInt(countBadge.textContent) || 1) - 1);
+                countBadge.textContent = cur;
+              }
+            } else {
+              showAppToast(data.message || 'Gagal menghapus pesan.', 'error');
             }
-          } else {
-            alert(data.message || 'Gagal menghapus pesan.');
-          }
-        });
+          })
+          .catch(() => showAppToast('Terjadi kesalahan jaringan.', 'error'));
+      });
     }
 
     // ── Create new thread ──────────────────────────────────────

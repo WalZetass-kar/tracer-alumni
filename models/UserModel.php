@@ -24,13 +24,12 @@ class UserModel {
     }
 
     public function register(string $username, string $password, string $name, string $email, string $program, int $angkatan = 0, int $tahun_lulus = 0, string $phone = '', string $tempat_lahir = '', string $tanggal_lahir = '', string $address = '', string $status_alumni = '', string $asal_sekolah = '', string $avatarUrl = ''): bool {
-        $sql = "INSERT INTO `users` (`username`, `password`, `password_plain`, `name`, `email`, `phone`, `tempat_lahir`, `tanggal_lahir`, `address`, `program`, `angkatan`, `tahun_lulus`, `status_alumni`, `asal_sekolah`, `avatar`) 
-                VALUES (:username, :password, :password_plain, :name, :email, :phone, :tempat_lahir, :tanggal_lahir, :address, :program, :angkatan, :tahun_lulus, :status_alumni, :asal_sekolah, :avatar)";
+        $sql = "INSERT INTO `users` (`username`, `password`, `name`, `email`, `phone`, `tempat_lahir`, `tanggal_lahir`, `address`, `program`, `angkatan`, `tahun_lulus`, `status_alumni`, `asal_sekolah`, `avatar`) 
+                VALUES (:username, :password, :name, :email, :phone, :tempat_lahir, :tanggal_lahir, :address, :program, :angkatan, :tahun_lulus, :status_alumni, :asal_sekolah, :avatar)";
         $stmt = $this->db->prepare($sql);
         return $stmt->execute([
             'username'       => $username,
             'password'       => password_hash($password, PASSWORD_DEFAULT),
-            'password_plain' => $password,
             'name'           => $name,
             'email'          => $email,
             'phone'          => $phone !== '' ? $phone : null,
@@ -119,8 +118,8 @@ class UserModel {
         }
 
         $newHash = password_hash($newPassword, PASSWORD_DEFAULT);
-        $stmt = $this->db->prepare("UPDATE `users` SET `password` = :hash, `password_plain` = :plain WHERE `id` = :id");
-        $success = $stmt->execute(['hash' => $newHash, 'plain' => $newPassword, 'id' => $id]);
+        $stmt = $this->db->prepare("UPDATE `users` SET `password` = :hash WHERE `id` = :id");
+        $success = $stmt->execute(['hash' => $newHash, 'id' => $id]);
 
         if ($success) {
             return ['success' => true, 'message' => 'Password berhasil diperbarui.'];

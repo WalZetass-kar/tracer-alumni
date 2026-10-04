@@ -63,7 +63,8 @@ try {
             // Format timestamps
             foreach ($threads as &$t) {
                 $t['time_ago']    = timeAgo($t['created_at']);
-                $t['avatar_url']  = $t['author_avatar'] ?: 'https://ui-avatars.com/api/?name=' . urlencode($t['author_name']) . '&background=1e3a8a&color=fff&size=40';
+                $rawAv = $t['author_avatar'] ?? '';
+                $t['avatar_url']  = (!empty($rawAv) && !str_contains($rawAv, 'pexels.com')) ? $rawAv : 'assets/default_avatar.svg';
                 $t['is_liked']    = $forum->isLiked((int)$t['id'], $userId);
             }
 
@@ -85,14 +86,16 @@ try {
 
             $forum->incrementViews($id);
             $thread['time_ago']   = timeAgo($thread['created_at']);
-            $thread['avatar_url'] = $thread['author_avatar'] ?: 'https://ui-avatars.com/api/?name=' . urlencode($thread['author_name']) . '&background=1e3a8a&color=fff&size=40';
+            $rawThAv = $thread['author_avatar'] ?? '';
+            $thread['avatar_url'] = (!empty($rawThAv) && !str_contains($rawThAv, 'pexels.com')) ? $rawThAv : 'assets/default_avatar.svg';
             $thread['is_liked']   = $forum->isLiked($id, $userId);
             $thread['can_delete'] = ($thread['user_id'] == $userId);
 
             $replies = $forum->getReplies($id);
             foreach ($replies as &$r) {
                 $r['time_ago']   = timeAgo($r['created_at']);
-                $r['avatar_url'] = $r['author_avatar'] ?: 'https://ui-avatars.com/api/?name=' . urlencode($r['author_name']) . '&background=1e3a8a&color=fff&size=40';
+                $rawRepAv = $r['author_avatar'] ?? '';
+                $r['avatar_url'] = (!empty($rawRepAv) && !str_contains($rawRepAv, 'pexels.com')) ? $rawRepAv : 'assets/default_avatar.svg';
                 $r['can_delete'] = ($r['user_id'] == $userId);
             }
 
@@ -136,7 +139,8 @@ try {
             foreach ($replies as $r) {
                 if ($r['id'] == $replyId) {
                     $r['time_ago']   = timeAgo($r['created_at']);
-                    $r['avatar_url'] = $r['author_avatar'] ?: 'https://ui-avatars.com/api/?name=' . urlencode($r['author_name']) . '&background=1e3a8a&color=fff&size=40';
+                    $rawNewAv = $r['author_avatar'] ?? '';
+                    $r['avatar_url'] = (!empty($rawNewAv) && !str_contains($rawNewAv, 'pexels.com')) ? $rawNewAv : 'assets/default_avatar.svg';
                     $r['can_delete'] = true;
                     $newReply = $r;
                     break;
@@ -238,7 +242,8 @@ try {
 
                 foreach ($newReplies as &$r) {
                     $r['time_ago']   = timeAgo($r['created_at']);
-                    $r['avatar_url'] = $r['author_avatar'] ?: 'https://ui-avatars.com/api/?name=' . urlencode($r['author_name']) . '&background=1e3a8a&color=fff&size=40';
+                    $rawPollAv = $r['author_avatar'] ?? '';
+                    $r['avatar_url'] = (!empty($rawPollAv) && !str_contains($rawPollAv, 'pexels.com')) ? $rawPollAv : 'assets/default_avatar.svg';
                     $r['can_delete'] = ($r['user_id'] == $userId);
                 }
             }

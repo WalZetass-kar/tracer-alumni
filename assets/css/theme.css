@@ -348,14 +348,402 @@ body {
   border-color: var(--input-border) !important;
 }
 
-/* Modals Synchronization */
-.modal-content {
-  background-color: var(--modal-bg) !important;
-  color: var(--text-color) !important;
-  border: 1px solid var(--card-border) !important;
+/* ==========================================================================
+   ULTRA-PREMIUM INSTITUTIONAL POPUP & MODAL DESIGN SYSTEM
+   ========================================================================== */
+.modal-backdrop {
+  --bs-backdrop-bg: #090d16;
+  --bs-backdrop-opacity: 0.65;
+  background-color: #090d16 !important;
 }
-.modal-header, .modal-footer {
-  border-color: var(--sidebar-border) !important;
+.modal-backdrop.show {
+  opacity: 0.65 !important;
+  backdrop-filter: blur(8px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(180%) !important;
+}
+
+.modal.fade .modal-dialog {
+  transform: scale(0.95) translateY(12px) !important;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease !important;
+  opacity: 0;
+}
+.modal.show .modal-dialog {
+  transform: scale(1) translateY(0) !important;
+  opacity: 1 !important;
+}
+
+.modal-dialog {
+  display: flex !important;
+  align-items: center !important;
+  min-height: calc(100% - 3.5rem) !important;
+  margin: 1.75rem auto !important;
+}
+
+/* Bulletproof Scrollable Modals for Mobile & Desktop */
+.modal-dialog-scrollable {
+  display: flex !important;
+  height: calc(100% - 3.5rem) !important;
+  max-height: calc(100% - 3.5rem) !important;
+}
+
+.modal-dialog-scrollable .modal-content {
+  max-height: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+.modal-dialog-scrollable .modal-header,
+.modal-dialog-scrollable .modal-footer {
+  flex-shrink: 0 !important;
+}
+
+.modal-dialog-scrollable .modal-body {
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+  touch-action: pan-y !important;
+  min-height: 0 !important;
+}
+
+/* Fallback if a <form> is nested directly inside .modal-content */
+.modal-dialog-scrollable .modal-content > form {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+  min-height: 0 !important;
+}
+.modal-dialog-scrollable .modal-content > form > .modal-body {
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+  touch-action: pan-y !important;
+  min-height: 0 !important;
+}
+
+.modal-content {
+  border-radius: 20px !important;
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(15, 23, 42, 0.04) !important;
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  overflow: hidden !important;
+}
+
+.modal-header {
+  padding: 18px 24px !important;
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.modal-title {
+  font-weight: 700 !important;
+  font-size: 1.05rem !important;
+  color: #0f2460 !important;
+  letter-spacing: -0.015em;
+  margin: 0 !important;
+  line-height: 1.35;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.modal .btn-close,
+.btn-close {
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  background-size: 10px !important;
+  background-color: #f1f5f9 !important;
+  border-radius: 50% !important;
+  opacity: 0.65 !important;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.modal .btn-close:hover,
+.btn-close:hover {
+  opacity: 1 !important;
+  background-color: #e2e8f0 !important;
+  transform: scale(1.06) !important;
+}
+.modal .btn-close:focus,
+.btn-close:focus {
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(15, 36, 96, 0.15) !important;
+}
+
+.modal-body {
+  padding: 24px !important;
+  font-size: 0.925rem;
+  color: #334155;
+  line-height: 1.6;
+}
+
+.modal-footer {
+  padding: 16px 24px !important;
+  background-color: #f8fafc !important;
+  border-top: 1px solid #f1f5f9 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end;
+  gap: 10px !important;
+}
+
+.modal-footer .btn {
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  font-size: 13.5px !important;
+  padding: 8px 18px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.modal-footer .btn-secondary,
+.modal-footer .btn-outline-secondary {
+  background-color: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  color: #475569 !important;
+}
+.modal-footer .btn-secondary:hover,
+.modal-footer .btn-outline-secondary:hover {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+  border-color: #94a3b8 !important;
+}
+
+.modal-footer .btn-primary,
+.modal-footer .btn-solid-navy {
+  background-color: #0f2460 !important;
+  border: 1.5px solid #0f2460 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 4px rgba(15, 36, 96, 0.18) !important;
+}
+.modal-footer .btn-primary:hover,
+.modal-footer .btn-solid-navy:hover {
+  background-color: #173b9e !important;
+  border-color: #173b9e !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 8px rgba(15, 36, 96, 0.22) !important;
+}
+
+.modal .form-control,
+.modal .form-select {
+  border-radius: 10px !important;
+  border: 1.5px solid #cbd5e1 !important;
+  font-size: 13.5px !important;
+  padding: 9px 13px !important;
+  color: #1e293b !important;
+  background-color: #ffffff !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+.modal .form-control:focus,
+.modal .form-select:focus {
+  border-color: #1e3a8a !important;
+  box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12) !important;
+  outline: none !important;
+}
+.modal .form-label {
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: #475569 !important;
+  margin-bottom: 5px !important;
+}
+
+/* ── Refined Confirmation Dialog (App Confirm) ── */
+.app-confirm-dialog .modal-content {
+  border-radius: 22px !important;
+  padding: 28px 24px 22px !important;
+  text-align: center !important;
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25) !important;
+  background: #ffffff !important;
+}
+.app-confirm-dialog .modal-body {
+  padding: 0 !important;
+}
+.app-confirm-icon-wrap {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  margin-bottom: 16px;
+}
+.app-confirm-icon-wrap.danger {
+  background-color: #fee2e2;
+  color: #ef4444;
+  border: 1px solid #fecaca;
+}
+.app-confirm-icon-wrap.warning {
+  background-color: #fef3c7;
+  color: #d97706;
+  border: 1px solid #fde68a;
+}
+.app-confirm-icon-wrap.info {
+  background-color: #e0f2fe;
+  color: #0284c7;
+  border: 1px solid #bfdbfe;
+}
+.app-confirm-icon-wrap.success {
+  background-color: #dcfce7;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+}
+.app-confirm-title {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  margin-bottom: 8px !important;
+  line-height: 1.35;
+}
+.app-confirm-text,
+.app-confirm-message {
+  font-size: 13.5px !important;
+  color: #64748b !important;
+  line-height: 1.55;
+  margin-bottom: 22px !important;
+}
+.app-confirm-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.app-confirm-actions .btn {
+  flex: 1;
+  border-radius: 10px !important;
+  padding: 10px 16px !important;
+  font-weight: 600 !important;
+  font-size: 13.5px !important;
+  min-height: 40px;
+}
+.app-confirm-actions .btn-outline-secondary {
+  border-color: #cbd5e1 !important;
+  color: #475569 !important;
+  background-color: #ffffff !important;
+}
+.app-confirm-actions .btn-outline-secondary:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #94a3b8 !important;
+  color: #0f172a !important;
+}
+
+/* ── Modern Toast Notification System ── */
+#app-toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1090;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 360px;
+  width: calc(100% - 32px);
+  pointer-events: none;
+}
+.app-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #1e293b;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.1), 0 4px 6px -4px rgba(15, 23, 42, 0.05);
+  transform: translateX(110%);
+  opacity: 0;
+  transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.app-toast.show {
+  transform: translateX(0);
+  opacity: 1;
+}
+.app-toast-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+}
+.app-toast-success .app-toast-icon { background: #ecfdf5; color: #059669; }
+.app-toast-error .app-toast-icon { background: #fef2f2; color: #dc2626; }
+.app-toast-warning .app-toast-icon { background: #fffbeb; color: #d97706; }
+.app-toast-info .app-toast-icon { background: #eff6ff; color: #2563eb; }
+.app-toast-msg {
+  flex-grow: 1;
+  font-weight: 500;
+  color: #1e293b;
+}
+.app-toast-close {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  padding: 0 4px;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  border-radius: 4px;
+}
+.app-toast-close:hover {
+  color: #475569;
+}
+
+/* Mobile dialog optimization */
+@media (max-width: 575.98px) {
+  .modal-dialog {
+    margin: 12px auto !important;
+    max-width: calc(100% - 24px) !important;
+  }
+  .modal-content {
+    border-radius: 14px !important;
+  }
+  .modal-header {
+    padding: 14px 16px !important;
+  }
+  .modal-body {
+    padding: 16px !important;
+  }
+  .modal-footer {
+    padding: 12px 16px !important;
+  }
+  .app-confirm-dialog .modal-content {
+    padding: 20px 16px !important;
+  }
+  #app-toast-container {
+    top: 12px;
+    right: 12px;
+    left: 12px;
+    max-width: 100%;
+    width: auto;
+  }
+}
+[data-theme="dark"] .app-toast {
+  background: #18181b !important;
+  color: #f4f4f5 !important;
+  border-color: #27272a !important;
 }
 
 /* Hardcoded Inline Color Overrides */
@@ -1805,5 +2193,166 @@ html, body {
   }
 }
 
+/* ============================================================== */
+/* MOBILE RESPONSIVE PRECISION ENGINE (ANTISLOP LAYOUT MOBILE)     */
+/* ============================================================== */
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
 
+/* Smooth Touch Scrolling on Mobile */
+.filter-pill-scroll,
+.no-scrollbar,
+.table-responsive {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+/* Dokumen Data Alumni Responsive Sheet */
+@media (max-width: 768px) {
+  .dokumen-preview-container {
+    padding: 12px 6px;
+    border-radius: 8px;
+    background: #f8fafc;
+  }
+  .dokumen-data-alumni-sheet {
+    padding: 18px 12px;
+    font-size: 11px;
+    box-shadow: none;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .dokumen-kop {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+  .dokumen-logo-wrap {
+    text-align: center !important;
+    width: 100%;
+  }
+  .dokumen-logo {
+    width: 52px;
+    max-height: 52px;
+    margin: 0 auto;
+  }
+  .dokumen-header-text {
+    padding-right: 0 !important;
+    text-align: center;
+    width: 100%;
+  }
+  .kop-title-sub {
+    font-size: 11px;
+  }
+  .kop-title-main {
+    font-size: 14px;
+    line-height: 1.25;
+    margin: 3px 0;
+  }
+  .kop-address, .kop-contact {
+    font-size: 9.5px;
+    line-height: 1.35;
+  }
+  .dokumen-double-line {
+    margin-top: 8px;
+    margin-bottom: 12px;
+  }
+  .dokumen-main-title {
+    font-size: 13px;
+  }
+  .dokumen-doc-number {
+    font-size: 10px;
+  }
+  .table-dokumen {
+    font-size: 10px;
+    margin-bottom: 10px;
+  }
+  .table-dokumen thead th {
+    font-size: 10.5px;
+    padding: 4px 6px;
+  }
+  .table-dokumen tbody td {
+    padding: 4px 6px;
+    word-break: break-word;
+  }
+  .table-dokumen .col-label {
+    width: 36%;
+    font-size: 10px;
+  }
+  .table-dokumen .col-val {
+    width: 64%;
+    font-size: 10px;
+  }
+  .dokumen-signature-wrapper {
+    justify-content: center !important;
+    margin-top: 18px;
+    margin-bottom: 8px;
+  }
+  .dokumen-signature-box {
+    width: 100%;
+    max-width: 240px;
+    font-size: 10.5px;
+  }
+  .dokumen-signature-box .sig-role {
+    margin-bottom: 48px;
+    font-size: 10.5px;
+  }
+  .dokumen-signature-box .sig-name {
+    font-size: 11px;
+  }
+  .dokumen-footer-note {
+    font-size: 8.5px;
+    margin-top: 20px;
+  }
+}
+
+/* Mobile Input Zoom Prevention & Precision (iOS requires >= 16px to prevent viewport jump) */
+@media (max-width: 768px) {
+  input.form-control,
+  select.form-select,
+  textarea.form-control,
+  .form-control:focus,
+  .form-select:focus {
+    font-size: 16px !important;
+  }
+  
+  .btn:not(.btn-sm) {
+    min-height: 42px;
+  }
+  .btn-sm {
+    min-height: 36px;
+  }
+  
+  .content-card {
+    border-radius: 12px !important;
+  }
+  
+  .table-responsive {
+    position: relative;
+  }
+
+  .kta-card-inner {
+    min-height: auto !important;
+  }
+
+  /* Mobile Modal Viewport Constraints */
+  .modal-dialog {
+    margin: 0.5rem auto !important;
+    min-height: calc(100% - 1rem) !important;
+    max-width: calc(100vw - 1rem) !important;
+  }
+  .modal-dialog-scrollable {
+    height: calc(100% - 1rem) !important;
+    max-height: calc(100% - 1rem) !important;
+  }
+  .modal-dialog-scrollable .modal-content {
+    max-height: 100% !important;
+  }
+  .modal-dialog-scrollable .modal-body {
+    padding: 16px !important;
+  }
+}
 
